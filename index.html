@@ -4095,7 +4095,7 @@ function updateInvoiceTotalsLive(inv){
   /* ===================== SUPABASE ===================== */
 const SUPABASE_URL = "https://feeapfylfzlvgnqtglnh.supabase.co";
 // Pilot activation: never enable this flag when the file is copied to production.
-window.JL_INTEREST_PAYMENT_READY = false; // Production activation requires verified server migration.
+window.JL_INTEREST_PAYMENT_READY = SUPABASE_URL === "https://feeapfylfzlvgnqtglnh.supabase.co" && location.hostname === "lotjaylessard.github.io" && /^\/ateliermecanique(?:\/|$)/i.test(location.pathname);
 const SUPABASE_KEY = "sb_publishable_ecKCqrXbadXPBKX79nOIpg_K_mGyVvy";
 
 let sb = window.garageSupabase || null;
