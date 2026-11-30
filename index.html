@@ -1911,14 +1911,48 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
 #page-suppliers .jl-supplier-table td{padding:12px 10px;border-bottom:1px solid var(--border);vertical-align:middle;overflow-wrap:anywhere}
 #page-suppliers .jl-supplier-table .jl-supplier-name{font-weight:700;color:var(--accent)}
 #page-suppliers .jl-supplier-table .jl-supplier-actions{text-align:right;white-space:nowrap}
-#page-suppliers .jl-supplier-actions button{margin:0 3px 0 0}
+#page-suppliers .jl-supplier-table th.jl-supplier-actions,#page-suppliers .jl-supplier-table td.jl-supplier-actions{text-align:center;width:96px;white-space:nowrap}
+#page-suppliers .jl-supplier-actions button{margin:0 2px;padding:0;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+#page-suppliers .jl-supplier-actions .jl-supplier-remove{border-color:var(--border);color:var(--danger,#ff5252)}
+#page-suppliers .jl-supplier-profile-link{border:0;background:none;color:var(--accent);padding:0;font:inherit;font-weight:700;cursor:pointer;text-align:left;white-space:normal}
+#page-suppliers .jl-supplier-profile-link:hover{text-decoration:underline}
+#page-suppliers .jl-supplier-website{color:var(--accent);overflow-wrap:anywhere}
+#jlBillForm .jl-bill-ident,#jlBillForm .jl-bill-amounts{display:grid;align-items:end;gap:10px}
+#jlBillForm .jl-bill-ident{grid-template-columns:minmax(160px,1.5fr) minmax(140px,1fr) minmax(140px,1.2fr) minmax(135px,1fr) minmax(100px,.8fr)}
+#jlBillForm .jl-bill-amounts{grid-template-columns:repeat(3,minmax(105px,1fr)) auto minmax(120px,1fr) auto auto;margin-top:10px}
+#jlBillForm label,#page-suppliers .jl-bill-filters label{display:flex;flex-direction:column;gap:5px;min-width:0;margin:0}
+#jlBillForm input,#jlBillForm select,#page-suppliers .jl-bill-filters input,#page-suppliers .jl-bill-filters select{width:100%;min-width:0;margin:0;height:34px;box-sizing:border-box}
+#jlBillForm button,#page-suppliers .jl-bill-filters button{margin:0;white-space:nowrap}
+#jlBillForm .jl-bill-total{display:flex;flex-direction:column;gap:5px;align-self:end;padding:0 8px 4px;text-align:right;white-space:nowrap}
+#jlBillForm .jl-bill-total strong{color:var(--accent);font-size:1.15rem}
+#page-suppliers .jl-bill-filters{display:grid;grid-template-columns:minmax(170px,2fr) repeat(3,minmax(125px,1fr)) minmax(150px,1.2fr) auto;align-items:end;gap:8px;margin:14px 0 8px}
+@media(max-width:1100px){#jlBillForm .jl-bill-ident,#jlBillForm .jl-bill-amounts,#page-suppliers .jl-bill-filters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#jlBillForm .jl-bill-ident,#jlBillForm .jl-bill-amounts,#page-suppliers .jl-bill-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #page-suppliers .jl-supplier-remove{color:var(--danger)}
 #page-suppliers .jl-supplier-editor-row td{background:var(--card);padding:12px}
-#page-suppliers .jl-supplier-editor-row .jl-supplier-fields{display:grid;grid-template-columns:minmax(130px,1fr) minmax(180px,1.2fr) minmax(200px,1.5fr) auto;gap:8px;align-items:center}
+#page-suppliers .jl-supplier-editor-row .jl-supplier-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:8px;align-items:center}
 #page-suppliers .jl-supplier-editor-row input{min-width:0;width:100%;margin:0}
 #page-suppliers #jlSupplierStatus{margin-top:10px}
 @media(max-width:850px){#page-suppliers .jl-supplier-editor-row .jl-supplier-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){#page-suppliers .jl-supplier-editor-row .jl-supplier-fields{grid-template-columns:minmax(0,1fr)}}
+
+#jlBillTabs{display:flex;gap:6px;border-bottom:1px solid var(--border);padding-bottom:10px;margin-bottom:12px;flex-wrap:wrap}
+#jlBillTabs button{margin:0;min-width:105px}
+#page-suppliers [data-bill-panel][hidden],#jlBillExport[hidden]{display:none!important}
+#jlBillStatus{font-size:12px;margin:0 0 10px}
+#jlBillStatus:empty{display:none}
+#page-suppliers .jl-bill-section-heading{font-size:13px;color:var(--accent);margin:16px 0 8px}
+#jlBillForm .jl-bill-amounts{grid-template-columns:repeat(3,minmax(90px,1fr)) auto minmax(120px,1fr);max-width:1000px}
+#jlBillForm .jl-bill-entry-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;padding-top:12px;border-top:1px solid var(--border)}
+#jlBillForm .jl-bill-total strong{font-size:24px}
+#page-suppliers .jl-bill-export-row{display:flex;justify-content:flex-end;margin:6px 0}
+#page-suppliers .jl-finance-summary,#jlBillProfile .jl-finance-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+#page-suppliers .jl-finance-summary>div,#jlBillProfile .jl-finance-summary>div{border:1px solid var(--border);border-radius:7px;padding:10px;min-width:0}
+#page-suppliers .jl-finance-summary span,#jlBillProfile .jl-finance-summary span{font-size:12px;color:var(--muted);display:block}
+#page-suppliers .jl-finance-summary strong,#jlBillProfile .jl-finance-summary strong{display:block;margin-top:5px;font-size:17px;font-variant-numeric:tabular-nums}
+@media(max-width:1100px){#jlBillForm .jl-bill-amounts{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){#jlBillForm .jl-bill-amounts,#page-suppliers .jl-finance-summary,#jlBillProfile .jl-finance-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 /* TEST - Calendriers personnels : cartes compactes, aide contextuelle accessible. */
 #page-settings .jl-calendar-compact{padding:0;border:0;margin:8px 0;display:grid;gap:8px}
 #page-settings .jl-cal-provider-row{border:1px solid var(--border);border-radius:9px;padding:9px 11px;min-width:0}
@@ -1938,11 +1972,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
 #page-settings .jl-calendar-compact .jl-cal-color-panel{padding:7px 9px;margin:8px 0 0}
 #page-settings .jl-calendar-compact .jl-cal-color-panel summary{font-size:13px;cursor:pointer}
 #page-settings .jl-cal-help{position:relative;display:inline-flex;flex:none}
-#page-settings .jl-cal-help-button{
-  width:24px;height:24px;padding:0!important;display:grid;place-items:center;
-  border:1px solid var(--accent);border-radius:6px;background:transparent;color:var(--accent);
-  font-weight:700;cursor:pointer
-}
+
 #page-settings .jl-cal-help-popup{
   display:none;position:absolute;right:0;top:calc(100% + 7px);z-index:20;
   width:max-content;max-width:min(340px,75vw);padding:10px 12px;
@@ -1952,7 +1982,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
 }
 #page-settings .jl-cal-help:hover .jl-cal-help-popup,
 #page-settings .jl-cal-help:focus-within .jl-cal-help-popup{display:block}
-#page-settings .jl-cal-help-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
 #page-settings #jlCalendarColorsSettings{margin-top:8px}
 @media(max-width:650px){
   #page-settings .jl-cal-ics-row{display:block}
@@ -2008,6 +2038,54 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
 #invoiceEditContent .jl-invoice-preview-table :is(th,td):nth-child(2){overflow-wrap:anywhere}
 @media(max-width:720px){#s08QuoteViewer .s08-viewer-head{align-items:flex-start;flex-direction:column}#s08QuoteViewer .s08-viewer-controls{margin-left:0;justify-content:flex-start;width:100%}}
 </style>
+
+<style>
+button.jl-edit-icon {width:36px;min-width:36px;height:36px;padding:0;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;flex-shrink:0;}
+button.jl-edit-icon[hidden]{display:none!important;}
+button.jl-edit-icon svg{pointer-events:none;display:block;}
+.jl-catalog-inline-field{width:100%;min-width:0;box-sizing:border-box;padding:5px 6px;font-size:inherit;} .jl-catalog-inline-field:disabled{opacity:.55;}
+button.jl-edit-icon:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+</style>
+<style id="jl-compact-help-style">
+.jl-compact-help{margin:4px 0 6px;font-size:12px}
+.jl-help-control{
+  box-sizing:border-box;width:24px!important;height:24px!important;min-width:24px!important;min-height:24px!important;
+  padding:0!important;margin:0;display:inline-flex!important;align-items:center;justify-content:center;flex:none;
+  border:1px solid var(--accent)!important;border-radius:6px!important;background:transparent!important;color:var(--accent)!important;
+  font-family:inherit;font-size:13px;font-weight:700;line-height:1;
+  cursor:pointer;list-style:none;box-shadow:none!important;opacity:1;
+}
+.jl-help-control:hover{background:color-mix(in srgb,var(--accent) 12%,transparent)!important}
+.jl-help-control:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.jl-compact-help>summary::-webkit-details-marker{display:none}
+
+.jl-compact-help>p{margin:6px 0 0;max-width:70ch}
+@media print{.jl-compact-help{display:none!important}}
+</style>
+<style id="jl-success-toast-style">
+#jl-success-notice{position:fixed;right:16px;bottom:20px;z-index:2147483000;display:flex;align-items:center;gap:10px;max-width:min(420px,calc(100vw - 32px));padding:12px 16px;border:1px solid #15803d;border-radius:8px;background:#14532d;color:#fff;font-size:13px;box-shadow:0 4px 16px #0003;overflow-wrap:anywhere}
+#jl-success-notice[hidden]{display:none}
+#jl-success-notice button{background:transparent;color:inherit;border:0;padding:3px;cursor:pointer;font-size:18px;flex:none}
+@media print{#jl-success-notice{display:none!important}}
+</style>
+<script>
+(function(){
+let timer;
+window.jlShowSuccess=function(message){
+  let el=document.getElementById("jl-success-notice");
+  if(!el){
+    el=document.createElement("div");el.id="jl-success-notice";el.hidden=true;
+    const mark=document.createElement("span");mark.textContent="✓";mark.setAttribute("aria-hidden","true");
+    const label=document.createElement("span");label.setAttribute("role","status");label.setAttribute("aria-live","polite");label.setAttribute("aria-atomic","true");label.dataset.noticeText="";
+    const close=document.createElement("button");close.type="button";close.textContent="×";close.setAttribute("aria-label","Fermer la notification");
+    close.addEventListener("click",()=>{clearTimeout(timer);el.hidden=true;});
+    el.append(mark,label,close);document.body.append(el);
+  }
+  clearTimeout(timer);el.hidden=false;el.querySelector("[data-notice-text]").textContent=String(message);
+  timer=setTimeout(()=>{el.hidden=true;},3500);
+};
+})();
+</script>
 </head>
 <body>
 
@@ -2031,7 +2109,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
       <button id="s06SidebarToggle" type="button">⏸ Pause</button>
       <button id="s06SidebarStop" type="button">⏹ Arrêter</button>
     </div>
-    <div class="s06-timer-hint">Sauvegarde locale, restauration en pause. Synchronisation multi-appareil à venir.</div>
+    <div class="s06-timer-hint" hidden>Sauvegarde locale, restauration en pause. Synchronisation multi-appareil à venir.</div>
   </section>
   <!-- S06 TEST : ne jamais afficher un état de vérification provisoire.
        Le panneau est masqué par défaut et n'est visible qu'après
@@ -2094,7 +2172,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
               <span class="stat-label">Factures partiellement payées</span><strong class="stat-value" id="statPartialInvoices">0</strong>
             </button>
             <button type="button" class="jl-dashboard-kpi" onclick="dashboardOpenModule('page-workorders')">
-              <span class="stat-label">Work Orders en cours</span><strong class="stat-value" id="statWOInProgress">0</strong>
+              <span class="stat-label">Bons de travail en cours</span><strong class="stat-value" id="statWOInProgress">0</strong>
             </button>
             <button type="button" class="jl-dashboard-kpi" onclick="dashboardOpenModule('page-quotes','sent')">
               <span class="stat-label">Soumissions en attente d'approbation</span><strong class="stat-value" id="statPendingQuotes">—</strong>
@@ -2122,7 +2200,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
 </div></section>
         <section data-jl-dashboard-card="monthly" class="jl-dashboard-wide"><div class="card">
   <div class="jl-finance-heading">
-    <h3>📊 Revenus, coûts et rentabilité</h3>
+    <h3>📊 Statistiques</h3>
     <div class="jl-finance-filters">
       <label for="jlFinancePeriod">Période <select id="jlFinancePeriod">
         <option value="year">Année</option><option value="month">Mois</option>
@@ -2139,28 +2217,48 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
       </select></label>
     </div>
   </div>
-  <div class="jl-finance-summary" aria-live="polite">
-    <div><span>Factures encaissées TTC</span><strong id="annualPaidTotal">0,00 $</strong></div>
-    <div><span>Taxes facturées (TPS + TVQ)</span><strong id="jlFinanceTaxes">0,00 $</strong></div>
-    <div><span>Ventes hors taxes</span><strong id="jlFinanceSales">0,00 $</strong></div>
-    <div><span>Coût des pièces des BT</span><strong id="annualPartCost">0,00 $</strong></div>
-    <div><span>Dépenses de sous-traitance (saisies)</span><strong id="jlFinanceSubcontractTotal">0,00 $</strong></div>
-    <div><span>Profit brut estimé après sous-traitance</span><strong id="jlFinanceAfterSubcontract">—</strong></div>
-    <div><span>Profit brut estimé</span><strong id="annualGrossProfit">0,00 $</strong></div>
-    <div><span>Profit sur pièces estimé (BT facturés)</span><strong id="jlFinancePartsProfit">—</strong></div>
-    <div><span>Main-d'œuvre facturée (avant frais)</span><strong id="jlFinanceLaborProfit">—</strong></div>
-    <div><span>Marge brute estimée</span><strong id="jlFinanceMargin">—</strong></div>
-    <div><span>Factures payées</span><strong id="jlFinanceCount">0</strong></div>
-    <div><span>Vente HT moyenne / facture</span><strong id="jlFinanceAverage">—</strong></div>
+  <div id="jlFinanceTabs" role="tablist" aria-label="Catégories statistiques" style="display:flex;gap:6px;flex-wrap:wrap;margin:12px 0">
+    <button type="button" role="tab" data-finance-tab="general" aria-selected="true">Général</button>
+    <button type="button" role="tab" data-finance-tab="rent" aria-selected="false" class="ghost">Rentabilité</button>
+    <button type="button" role="tab" data-finance-tab="sup" aria-selected="false" class="ghost">Fournisseurs</button>
+    <button type="button" role="tab" data-finance-tab="tax" aria-selected="false" class="ghost">Taxes</button>
   </div>
-  <div class="jl-finance-legend"><span><i style="background:#8bbcff"></i> Ventes HT</span>
+  <div class="jl-finance-summary" aria-live="polite">
+    <div data-jl-finance-panel="general"><span>Factures encaissées TTC</span><strong id="annualPaidTotal">0,00 $</strong></div>
+    <div data-jl-finance-panel="tax" hidden style="display:none"><span>Taxes facturées (TPS + TVQ)</span><strong id="jlFinanceTaxes">0,00 $</strong></div>
+    <div data-jl-finance-panel="general"><span>Ventes hors taxes</span><strong id="jlFinanceSales">0,00 $</strong></div>
+    <div data-jl-finance-panel="rent" hidden style="display:none"><span>Intérêts encaissés</span><strong id="jlFinanceInterest">0,00 $</strong></div>
+    <div data-jl-finance-panel="rent" hidden style="display:none"><span>Coût des pièces des BT</span><strong id="annualPartCost">0,00 $</strong></div>
+    <div data-jl-finance-panel="rent" hidden style="display:none"><span>Dépenses de sous-traitance (saisies)</span><strong id="jlFinanceSubcontractTotal">0,00 $</strong></div>
+    <div data-jl-finance-panel="rent" hidden style="display:none"><span>Profit brut estimé après sous-traitance</span><strong id="jlFinanceAfterSubcontract">—</strong></div>
+    <div data-jl-finance-panel="general"><span>Profit brut estimé</span><strong id="annualGrossProfit">0,00 $</strong></div>
+    <div data-jl-finance-panel="rent" hidden style="display:none"><span>Profit sur pièces estimé (BT facturés)</span><strong id="jlFinancePartsProfit">—</strong></div>
+    <div data-jl-finance-panel="rent" hidden style="display:none"><span>Main-d'œuvre facturée (avant frais)</span><strong id="jlFinanceLaborProfit">—</strong></div>
+    <div data-jl-finance-panel="general"><span>Marge brute estimée</span><strong id="jlFinanceMargin">—</strong></div>
+    <div data-jl-finance-panel="general"><span>Factures payées</span><strong id="jlFinanceCount">0</strong></div>
+    <div data-jl-finance-panel="general"><span>Vente HT moyenne / facture</span><strong id="jlFinanceAverage">—</strong></div>
+    <div data-jl-finance-panel="sup" hidden style="display:none"><span>Achats fournisseurs HT</span><strong id="jlFinanceSupplierGross">—</strong></div>
+    <div data-jl-finance-panel="sup" hidden style="display:none"><span>Crédits fournisseurs HT</span><strong id="jlFinanceSupplierCredits">—</strong></div>
+    <div data-jl-finance-panel="sup" hidden style="display:none"><span>Achats fournisseurs nets HT</span><strong id="jlFinanceSupplierNet">—</strong></div>
+    <div data-jl-finance-panel="sup" hidden style="display:none"><span>Factures fournisseurs</span><strong id="jlFinanceSupplierCount">—</strong></div>
+    <div data-jl-finance-panel="sup" hidden style="display:none"><span>Achat moyen / facture</span><strong id="jlFinanceSupplierAverage">—</strong></div>
+    <div data-jl-finance-panel="sup" hidden style="display:none"><span>Fournisseurs utilisés</span><strong id="jlFinanceSupplierUnique">—</strong></div>
+    <div data-jl-finance-panel="tax" hidden style="display:none"><span>TPS facturée</span><strong id="jlFinanceSalesGST">—</strong></div>
+    <div data-jl-finance-panel="tax" hidden style="display:none"><span>TVQ facturée</span><strong id="jlFinanceSalesQST">—</strong></div>
+    <div data-jl-finance-panel="tax" hidden style="display:none"><span>TPS sur achats (nette)</span><strong id="jlFinancePurchaseGST">—</strong></div>
+    <div data-jl-finance-panel="tax" hidden style="display:none"><span>TVQ sur achats (nette)</span><strong id="jlFinancePurchaseQST">—</strong></div>
+    <div data-jl-finance-panel="tax" hidden style="display:none"><span>Écart taxes estimé</span><strong id="jlFinanceNetTax">—</strong></div>
+  </div>
+  <div data-jl-finance-panel="general rent" class="jl-finance-legend"><span><i style="background:#8bbcff"></i> Ventes HT</span>
   <span><i style="background:#e8bd45"></i> Coût des pièces</span>
   <span><i style="background:#4caf50"></i> Profit brut estimé</span></div>
-  <div id="monthlyRevenueChart" class="jl-finance-chart" role="img" aria-label="Graphique financier mensuel"></div>
-  <p id="jlFinanceCaveat" class="muted jl-finance-caveat"></p>
-  <details class="jl-settings-backup" id="jlSubcontractExpensesPanel" style="margin-top:12px">
+  <div data-jl-finance-panel="general rent" id="monthlyRevenueChart" class="jl-finance-chart" role="img" aria-label="Graphique financier mensuel"></div>
+  <div data-jl-finance-panel="sup" hidden style="display:none"><h4>Achats nets par fournisseur</h4><div id="jlFinanceSupplierRanking"></div><h4>Évolution des achats nets HT</h4><div id="jlFinanceSupplierTrend"></div><p class="muted">Achats indépendants du coût des pièces des BT : aucun double retrait du profit.</p></div>
+  <p data-jl-finance-panel="tax" hidden style="display:none" class="muted">Estimation selon les factures clients encaissées et les achats enregistrés; ne constitue pas une déclaration fiscale. Les crédits réduisent les taxes sur achats.</p>
+  <p data-jl-finance-panel="general rent" id="jlFinanceCaveat" class="muted jl-finance-caveat"></p>
+  <details data-jl-finance-panel="rent" hidden class="jl-settings-backup" id="jlSubcontractExpensesPanel" style="margin-top:12px;display:none">
     <summary>🧾 Dépenses de sous-traitance — ajouter / consulter</summary>
-    <p class="muted">Saisis les frais réels des sous-traitants. Ces dépenses sont indépendantes des factures et ne modifient aucun paiement ni coût de pièce.</p>
+    <details class="jl-compact-help"><summary class="jl-help-control" aria-label="Afficher l’aide" title="Afficher l’aide">?</summary><p class="muted">Saisis les frais réels des sous-traitants. Ces dépenses sont indépendantes des factures et ne modifient aucun paiement ni coût de pièce.</p></details>
     <div class="jl-settings-actions" style="gap:7px;flex-wrap:wrap">
       <label>Date <input type="date" id="jlSubcontractDate"></label>
       <label>Sous-traitant <input type="text" id="jlSubcontractName" maxlength="80" placeholder="Nom du sous-traitant"></label>
@@ -2336,7 +2434,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
             <tbody><tr><td colspan="7" class="muted s08-quote-empty">Aucune soumission enregistrée.</td></tr></tbody>
           </table>
         </div>
-        <p class="muted" style="font-size:12px;margin:12px 0 0">Les soumissions sont conservées séparément des bons de travail. Une soumission approuvée reste consultable et conserve le numéro du BT créé.</p>
+        <details class="jl-compact-help"><summary class="jl-help-control" aria-label="Afficher l’aide" title="Afficher l’aide">?</summary><p class="muted">Les soumissions sont conservées séparément des bons de travail. Une soumission approuvée reste consultable et conserve le numéro du BT créé.</p></details>
       </div>
 
       <div class="card" id="s08QuoteEditor" hidden>
@@ -2395,7 +2493,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
           <label>Service existant
             <select id="s08CatalogService" aria-label="Choisir un service enregistré"><option value="">— Sélectionner un service —</option></select>
           </label>
-          <p class="muted">Le choix préremplit les champs ci-dessous. Clique ensuite sur « Ajouter la ligne ». Les catalogues restent inchangés.</p>
+          <details class="jl-compact-help"><summary class="jl-help-control" aria-label="Afficher l’aide" title="Afficher l’aide">?</summary><p class="muted">Le choix préremplit les champs ci-dessous. Clique ensuite sur « Ajouter la ligne ». Les catalogues restent inchangés.</p></details>
         </div>
         <div class="s08-line-add">
           <label>Type<select id="s08LineType"><option value="part">Pièce</option><option value="labor">Main-d’œuvre / Service</option><option value="other">Autre</option></select></label>
@@ -2431,7 +2529,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
             <h2 id="s08ViewTitle">Soumission</h2>
             <div class="s08-viewer-controls">
               <button type="button" id="s08ViewerMode" class="ghost" aria-pressed="false" aria-label="Passer en mode client" title="Passer en mode client">⋯</button>
-              <button type="button" id="s08EditQuote" class="ghost" hidden>Modifier</button>
+              <button type="button" id="s08EditQuote" class="ghost jl-edit-icon" title="Modifier" aria-label="Modifier" hidden><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg></button>
               <button type="button" id="s08ReactivateQuote" class="ghost" hidden title="Remettre cette soumission en brouillon, sans modifier son numéro ni ses lignes">↺ Réactiver</button>
               <button type="button" id="s08MarkApproved" title="Enregistrer l'accord du client sans créer de BT">✓ Approuver</button>
               <button type="button" id="s08QuickApprove" class="ghost" title="Convertir la soumission approuvée en bon de travail" hidden>Créer BT</button>
@@ -2557,7 +2655,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
                  style="flex:1;min-width:200px;">
           
 <select id="woStatusFilter">
-  <option value="">-- Status --</option>
+  <option value="">Tous les statuts</option>
   <option value="en_cours">En cours</option>
   <option value="termine">Terminé</option>
 </select>
@@ -2633,7 +2731,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
             <tr>
               <th data-module-sort="name" aria-sort="none"><button type="button" class="module-sort-button" onclick="setClientSort('name')">Nom <span class="module-sort-arrow" aria-hidden="true">↕</span></button></th>
               <th data-module-sort="phone" aria-sort="none"><button type="button" class="module-sort-button" onclick="setClientSort('phone')">Téléphone <span class="module-sort-arrow" aria-hidden="true">↕</span></button></th>
-              <th data-module-sort="email" aria-sort="none"><button type="button" class="module-sort-button" onclick="setClientSort('email')">Email <span class="module-sort-arrow" aria-hidden="true">↕</span></button></th>
+              <th data-module-sort="email" aria-sort="none"><button type="button" class="module-sort-button" onclick="setClientSort('email')">Courriel <span class="module-sort-arrow" aria-hidden="true">↕</span></button></th>
               <th data-module-sort="address" aria-sort="none"><button type="button" class="module-sort-button" onclick="setClientSort('address')">Adresse <span class="module-sort-arrow" aria-hidden="true">↕</span></button></th>
               <th data-module-sort="vehicles" aria-sort="none"><button type="button" class="module-sort-button" onclick="setClientSort('vehicles')">Véhicules <span class="module-sort-arrow" aria-hidden="true">↕</span></button></th>
             </tr>
@@ -2819,7 +2917,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
       <div class="card jl-suppliers-card">
         <div class="module-search-toolbar jl-supplier-toolbar">
           <button type="button" id="jlSupplierNew">➕ Nouveau fournisseur</button>
-          <input id="jlSupplierSearch" type="search" placeholder="🔎 Rechercher : fournisseur, téléphone, courriel, notes..." aria-label="Rechercher un fournisseur">
+          <input id="jlSupplierSearch" type="search" placeholder="🔎 Rechercher : fournisseur, téléphone, courriel, site web, notes..." aria-label="Rechercher un fournisseur">
         </div>
         <div id="jlSupplierForm" class="jl-supplier-form" hidden>
           <div class="jl-supplier-form-title"><h3>Ajouter un fournisseur</h3><button type="button" class="ghost" id="jlSupplierCancel">Annuler</button></div>
@@ -2831,13 +2929,82 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
         <div id="jlSupplierResultCount" class="module-result-count" role="status" aria-live="polite"></div>
         <div class="jl-supplier-table-wrap">
           <table class="jl-supplier-table" aria-label="Répertoire des fournisseurs">
-            <thead><tr><th>Nom</th><th>Téléphone</th><th>Courriel</th><th>Notes / commande</th><th>Actions</th></tr></thead>
+            <thead><tr><th>Nom</th><th>Téléphone</th><th>Courriel</th><th>Site web</th><th>Notes / commande</th><th class="jl-supplier-actions">Actions</th></tr></thead>
             <tbody id="jlSupplierList"></tbody>
           </table>
         </div>
         <p id="jlSupplierStatus" class="muted" role="status" aria-live="polite"></p>
       </div>
+      <div class="card" style="margin-top:14px">
+        <h3 style="margin-top:0;color:var(--accent)">Factures fournisseurs</h3>
+        <div id="jlBillTabs" role="tablist" aria-label="Factures fournisseurs">
+          <button type="button" role="tab" data-bill-tab="entry" aria-selected="true">Saisie</button>
+          <button type="button" role="tab" data-bill-tab="register" aria-selected="false" class="ghost">Registre</button>
+          <button type="button" role="tab" data-bill-tab="stats" aria-selected="false" class="ghost">Statistiques</button>
+        </div>
+        <p id="jlBillStatus" class="muted" role="status" aria-live="polite"></p>
+        <section data-bill-panel="entry" role="tabpanel">
+        <form id="jlBillForm">
+          <h4 class="jl-bill-section-heading">Informations du document</h4>
+          <div class="jl-bill-ident">
+            <label>Fournisseur<input id="jlBill_supplier" list="jlSupplierChoices" maxlength="80" required autocomplete="off"></label>
+            <label>Type de document<select id="jlBill_kind"><option value="invoice">Facture</option><option value="credit">Note de crédit / retour</option></select></label>
+            <label>Numéro de facture<input id="jlBill_number" maxlength="80" required autocomplete="off"></label>
+            <label>Date<input id="jlBill_date" type="date" required></label>
+            <label>BT (facultatif)<input id="jlBill_wo" maxlength="80" placeholder="No BT"></label>
+          </div>
+          <h4 class="jl-bill-section-heading">Montants</h4>
+          <div class="jl-bill-amounts">
+            <label>Avant taxes ($)<input id="jlBill_sub" inputmode="decimal" required placeholder="0.00"></label>
+            <label>TPS ($)<input id="jlBill_gst" inputmode="decimal" required value="0.00"></label>
+            <label>TVQ ($)<input id="jlBill_qst" inputmode="decimal" required value="0.00"></label>
+            <button type="button" class="ghost" id="jlBillTaxes">Calculer taxes</button>
+            <div class="jl-bill-total"><span>Total TTC</span><strong id="jlBillTotal">—</strong></div>
+            </div>
+          <div class="jl-bill-entry-actions">
+            <button type="button" class="ghost" id="jlBillCancel">Effacer</button>
+            <button type="submit" id="jlBillSave">Enregistrer</button>
+          </div>
+        </form>
+        </section>
+        <section data-bill-panel="register stats" hidden>
+        <div class="jl-bill-filters">
+          <input id="jlBillSearch" type="search" placeholder="Rechercher : fournisseur, facture, BT…" aria-label="Rechercher une facture fournisseur">
+          <label>Mois<input id="jlBillMonth" type="month"></label>
+          <label>Du<input id="jlBillFrom" type="date"></label><label>Au<input id="jlBillTo" type="date"></label>
+          <label>Fournisseur<select id="jlBillFilterSupplier"><option value="">Tous les fournisseurs</option></select></label>
+          <button type="button" class="ghost" id="jlBillClearFilters">Réinitialiser</button>
+        </div>
+        <div class="jl-bill-export-row"><button type="button" class="ghost" id="jlBillExport">Exporter CSV / Excel</button></div>
+        </section>
+        <section data-bill-panel="register" role="tabpanel" hidden>
+        <div id="jlBillCount" class="module-result-count"></div>
+        <div class="jl-supplier-table-wrap"><table class="jl-supplier-table"><thead><tr><th>Date</th><th>Fournisseur</th><th>No facture</th><th>Type</th><th>BT</th><th>Avant taxes</th><th>TPS</th><th>TVQ</th><th>Total</th><th class="jl-supplier-actions">Actions</th></tr></thead><tbody id="jlBillList"></tbody></table></div>
+        <p class="muted">Registre des achats indépendant des coûts de pièces déjà inscrits aux bons de travail.</p>
+        </section>
+        <section data-bill-panel="stats" role="tabpanel" hidden>
+        <h4 class="jl-bill-section-heading">Résumé des achats — selon les filtres</h4>
+          <div class="jl-finance-summary" style="margin:12px 0"><div><span>Achats HT</span><strong id="jlBillStat_gross">—</strong></div><div><span>Crédits HT</span><strong id="jlBillStat_credits">—</strong></div><div><span>Achats nets HT</span><strong id="jlBillStat_sub">—</strong></div><div><span>TPS nette</span><strong id="jlBillStat_gst">—</strong></div><div><span>TVQ nette</span><strong id="jlBillStat_qst">—</strong></div><div><span>Achats nets TTC</span><strong id="jlBillStat_total">—</strong></div><div><span>Documents</span><strong id="jlBillStat_count">—</strong></div></div>
+          <h4 class="jl-bill-section-heading">Compilation par fournisseur</h4>
+          <div class="jl-supplier-table-wrap"><table class="jl-supplier-table"><thead><tr><th>Fournisseur</th><th>Documents</th><th>Achats HT</th><th>Crédits HT</th><th>Net HT</th><th>TPS nette</th><th>TVQ nette</th><th>Net TTC</th></tr></thead><tbody id="jlBillStatsList"></tbody></table></div>
+        <details style="margin-top:16px"><summary style="color:var(--accent);font-weight:bold;cursor:pointer">Comparaison annuelle des achats nets HT</summary>
+          <label>Année de référence<input id="jlBillCompareYear" type="number" min="1900" max="2100" step="1"></label><p class="muted" id="jlBillCompareLabel"></p>
+          <div class="jl-supplier-table-wrap"><table class="jl-supplier-table"><thead><tr><th>Mois</th><th>Année sélectionnée</th><th>Année précédente</th><th>Écart</th><th>Variation</th></tr></thead><tbody id="jlBillCompareList"></tbody></table></div>
+        </details>
+        </section>
+      </div>
     </div>
+
+    <dialog id="jlBillProfile" style="width:min(950px,94vw);max-height:88vh;overflow:auto;background:var(--card,#252525);color:var(--text,#eee);border:1px solid var(--border,#444);border-radius:10px;padding:18px">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><h2 id="jlBillProfileName" style="color:var(--accent);margin:0"></h2><button type="button" class="ghost" id="jlBillProfileClose">Fermer</button></div>
+      <p class="muted" id="jlBillProfileContact"></p>
+      <div class="jl-finance-summary"><div><span>Achats nets HT cette année</span><strong id="jlBillProfile_year">—</strong></div><div><span>Factures cette année</span><strong id="jlBillProfile_count">—</strong></div><div><span>Achat moyen HT par facture</span><strong id="jlBillProfile_avg">—</strong></div><div><span>Achats nets HT depuis toujours</span><strong id="jlBillProfile_all">—</strong></div></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:16px"><h3>Derniers documents</h3><button type="button" class="ghost" id="jlBillProfileFilter">Voir toutes les factures</button></div>
+      <div style="overflow:auto"><table class="table"><thead><tr><th>Date</th><th>No document</th><th>Type</th><th>Total TTC</th></tr></thead><tbody id="jlBillProfileRecent"></tbody></table></div>
+      <h3>Historique des prix coûtants</h3><input type="search" id="jlBillPriceSearch" placeholder="Rechercher : numéro de pièce, description, BT…" aria-label="Rechercher un prix de pièce">
+      <p id="jlBillPriceCount" class="muted"></p><div style="overflow:auto"><table class="table"><thead><tr><th>Date du BT</th><th>BT</th><th>No pièce</th><th>Description</th><th>Coût unitaire</th></tr></thead><tbody id="jlBillPriceList"></tbody></table></div>
+      <p class="muted">Prix saisis dans les bons de travail, et non prix vérifiés sur les factures fournisseurs.</p>
+    </dialog>
 
     <!-- HISTORIQUE GLOBAL -->
     <div class="page" id="page-history">
@@ -3044,7 +3211,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
   <div class="jl-cal-provider-row">
     <div class="jl-cal-provider-head">
       <div id="jlScheduleExternalGoogle" class="jl-schedule-external-provider">Google Calendar — non connecté</div>
-      <span class="jl-cal-help"><button type="button" class="jl-cal-help-button" aria-label="Aide Google Calendar" aria-describedby="jlHelpGoogle">?</button><span id="jlHelpGoogle" class="jl-cal-help-popup" role="tooltip">Calendrier personnel privé. Tes événements et tes disponibilités ne sont pas partagés avec les employés.</span></span>
+      <span class="jl-cal-help"><button type="button" class="jl-cal-help-button jl-help-control" aria-label="Aide Google Calendar" aria-describedby="jlHelpGoogle">?</button><span id="jlHelpGoogle" class="jl-cal-help-popup" role="tooltip">Calendrier personnel privé. Tes événements et tes disponibilités ne sont pas partagés avec les employés.</span></span>
     </div>
     <div class="jl-cal-provider-actions"><button type="button" id="jlScheduleConnectGoogle" class="ghost" disabled>Connecter Google Calendar</button></div>
     <p id="jlScheduleExternalStatus" class="muted jl-cal-status" role="status" aria-live="polite"></p>
@@ -3053,7 +3220,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
   <div class="jl-cal-provider-row">
     <div class="jl-cal-provider-head">
       <div id="jlScheduleExternalMicrosoft" class="jl-schedule-external-provider">Outlook / Hotmail — non connecté</div>
-      <span class="jl-cal-help"><button type="button" class="jl-cal-help-button" aria-label="Aide Outlook Hotmail" aria-describedby="jlHelpOutlook">?</button><span id="jlHelpOutlook" class="jl-cal-help-popup" role="tooltip">Connexion iCal en lecture seule, sans Microsoft Entra. Chaque compte Garage voit uniquement ses calendriers personnels. Ton lien ICS est confidentiel.</span></span>
+      <span class="jl-cal-help"><button type="button" class="jl-cal-help-button jl-help-control" aria-label="Aide Outlook Hotmail" aria-describedby="jlHelpOutlook">?</button><span id="jlHelpOutlook" class="jl-cal-help-popup" role="tooltip">Connexion iCal en lecture seule, sans Microsoft Entra. Chaque compte Garage voit uniquement ses calendriers personnels. Ton lien ICS est confidentiel.</span></span>
     </div>
     <div class="jl-outlook-ical-settings">
       <div class="jl-cal-ics-row">
@@ -3067,7 +3234,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
       <p class="muted jl-cal-status" id="jlScheduleMicrosoftStatus" role="status" aria-live="polite"></p>
       <details id="jlOutlookColorsSettings" class="jl-familywall-colors jl-cal-color-panel">
         <summary>🎨 Couleurs Outlook</summary>
-        <p class="muted">Le lien ICS ne transmet pas toujours les catégories. Associe des mots-clés des titres aux couleurs (AC, TR, TODO, etc.). Ces préférences restent privées dans ton navigateur.</p>
+        <details class="jl-compact-help"><summary class="jl-help-control" aria-label="Afficher l’aide" title="Afficher l’aide">?</summary><p class="muted">Le lien ICS ne transmet pas toujours les catégories. Associe des mots-clés des titres aux couleurs (AC, TR, TODO, etc.). Ces préférences restent privées dans ton navigateur.</p></details>
         <div id="jlOutlookColorRules" class="jl-familywall-color-rules"></div>
         <div class="jl-settings-actions">
           <button type="button" id="jlOutlookAddColorRule" class="ghost">+ Ajouter une couleur</button>
@@ -3081,7 +3248,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
   <div class="jl-cal-provider-row">
     <div class="jl-cal-provider-head">
       <div id="jlScheduleExternalFamilyWall" class="jl-schedule-external-provider">FamilyWall — non connecté</div>
-      <span class="jl-cal-help"><button type="button" class="jl-cal-help-button" aria-label="Aide FamilyWall" aria-describedby="jlHelpFamilyWall">?</button><span id="jlHelpFamilyWall" class="jl-cal-help-popup" role="tooltip">Calendrier familial privé en lecture seule. Pour obtenir le lien : FamilyWall → Calendrier → Paramètres → Ton cercle → Générer un iCal. Ne partage pas ce lien.</span></span>
+      <span class="jl-cal-help"><button type="button" class="jl-cal-help-button jl-help-control" aria-label="Aide FamilyWall" aria-describedby="jlHelpFamilyWall">?</button><span id="jlHelpFamilyWall" class="jl-cal-help-popup" role="tooltip">Calendrier familial privé en lecture seule. Pour obtenir le lien : FamilyWall → Calendrier → Paramètres → Ton cercle → Générer un iCal. Ne partage pas ce lien.</span></span>
     </div>
     <div class="jl-familywall-settings">
       <div class="jl-cal-ics-row">
@@ -3095,7 +3262,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
       <p class="muted jl-cal-status" id="jlScheduleFamilyWallStatus" role="status" aria-live="polite"></p>
       <details id="jlFamilyWallColorsSettings" class="jl-familywall-colors jl-cal-color-panel">
         <summary>🎨 Couleurs FamilyWall</summary>
-        <p class="muted">Les couleurs ne sont pas toujours incluses dans le lien iCal. Ajoute des mots-clés et leurs couleurs : la première règle correspondante s'applique. Ces préférences restent dans ton navigateur.</p>
+        <details class="jl-compact-help"><summary class="jl-help-control" aria-label="Afficher l’aide" title="Afficher l’aide">?</summary><p class="muted">Les couleurs ne sont pas toujours incluses dans le lien iCal. Ajoute des mots-clés et leurs couleurs : la première règle correspondante s'applique. Ces préférences restent dans ton navigateur.</p></details>
         <div id="jlFamilyWallColorRules" class="jl-familywall-color-rules"></div>
         <div class="jl-settings-actions">
           <button type="button" id="jlFamilyWallAddColorRule" class="ghost">+ Ajouter une couleur</button>
@@ -3108,7 +3275,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
 </section>
     <details class="jl-settings-subsection" id="jlCalendarColorsSettings">
       <summary>🎨 Couleurs de mes calendriers</summary>
-      <p class="muted">Personnalise les couleurs par catégorie, sans modifier les événements ni les calendriers des autres utilisateurs. Les préférences restent dans ton navigateur. Pour FamilyWall, les couleurs par mot-clé se trouvent dans « Calendriers personnels — connexions ».</p>
+      <details class="jl-compact-help"><summary class="jl-help-control" aria-label="Afficher l’aide" title="Afficher l’aide">?</summary><p class="muted">Personnalise les couleurs par catégorie, sans modifier les événements ni les calendriers des autres utilisateurs. Les préférences restent dans ton navigateur. Pour FamilyWall, les couleurs par mot-clé se trouvent dans « Calendriers personnels — connexions ».</p></details>
       <div class="jl-palette-grid">
         <label>Travaux <input type="color" data-jl-palette="work" value="#ef6161"></label>
         <label>Notes <input type="color" data-jl-palette="note" value="#5da9ff"></label>
@@ -3153,6 +3320,13 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
 
     <details class="jl-settings-backup jl-settings-options" id="jlPrintOptions">
       <summary>🧾 Factures et soumissions</summary>
+      <div class="jl-settings-toggle-grid" style="margin-top:10px">
+        <label><input type="checkbox" id="jlInterestEnabled" /> Activer les intérêts (préférence)</label>
+        <label>Taux annuel (%) <input id="jlInterestRate" type="number" min="0" max="100" step="0.01" value="0"></label>
+        <label>Délai (jours) <input id="jlInterestDays" type="number" min="0" max="365" step="1" value="30"></label>
+      </div>
+      <details class="jl-compact-help"><summary class="jl-help-control" aria-label="Afficher l’aide" title="Afficher l’aide">?</summary><p class="muted">Réglages préparatoires : aucun intérêt ajouté aux factures à cette étape. Le taux est annuel.</p></details>
+      <p class="muted" style="font-size:12px">Configuration seulement — aucun frais appliqué automatiquement.</p>
       <div class="jl-settings-toggle-grid jl-invoice-options">
         <label><input type="checkbox" id="jlPrintPartNumber" checked /> Afficher le # de pièce</label>
         <label><input type="checkbox" id="jlSupplierShowQuotes" checked /> Afficher le fournisseur dans les soumissions</label>
@@ -3286,6 +3460,7 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
     <label for="vehClientSelect">Client</label>
     <select id="vehClientSelect"></select>
     <div class="s07-add-vehicle-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px 14px;margin-top:12px;">
+      <label style="grid-column:1 / -1;">NIV / VIN<input id="vehVin" type="text" placeholder="17 caractères — remplissage automatique" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;"></label>
       <label>Année<input id="vehYear" type="number" min="1886" placeholder="Ex. 2018"></label>
       <label>Marque<input id="vehMake" type="text"></label>
       <label>Modèle<input id="vehModel" type="text"></label>
@@ -3293,7 +3468,6 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
       <label>Couleur<input id="vehColor" type="text"></label>
       <label>Moteur<input id="vehEngine" type="text"></label>
       <label>Plaque<input id="vehPlate" type="text"></label>
-      <label>VIN / NIV<input id="vehVin" type="text"></label>
       <label>Kilométrage<input id="vehKm" type="number" min="0" step="1"></label>
       <label>Pneus<input id="vehTireSize" type="text" placeholder="Ex. 225/65R17"></label>
       <label>Transmission<select id="vehTransmission">
@@ -3920,6 +4094,8 @@ function updateInvoiceTotalsLive(inv){
 
   /* ===================== SUPABASE ===================== */
 const SUPABASE_URL = "https://feeapfylfzlvgnqtglnh.supabase.co";
+// Pilot activation: never enable this flag when the file is copied to production.
+window.JL_INTEREST_PAYMENT_READY = SUPABASE_URL === "https://feeapfylfzlvgnqtglnh.supabase.co" && location.hostname === "lotjaylessard.github.io" && /^\/ateliermecanique(?:\/|$)/i.test(location.pathname);
 const SUPABASE_KEY = "sb_publishable_ecKCqrXbadXPBKX79nOIpg_K_mGyVvy";
 
 let sb = window.garageSupabase || null;
@@ -4017,6 +4193,13 @@ function invoicePaymentMismatch(inv){
   const status = String(inv.status || "").toLowerCase();
   if (status === "paid" && Math.abs(paid-total) > 0.009)
     return "La facture est marquée payée, mais son total diffère du montant reçu.";
+  if(jlInvoiceHasInterest(inv)){
+    const preview=jlInvoiceBalanceSummary(inv);
+    if(!preview?.eligible)return "Historique des intérêts invalide.";
+    const remaining=preview.dueCents;
+    if(status==="paid"&&remaining!==0||status==="partial"&&remaining<=0)return "Le statut ne correspond pas au solde avec intérêts.";
+    if(status==="partial"&&paid>0)return null;
+  }
   if (status === "partial" && (paid <= 0 || paid >= total - 0.009))
     return "Le statut partiel ne correspond pas au solde de la facture.";
   if (["unpaid","pending","draft"].includes(status) && paid > 0.009)
@@ -4098,6 +4281,19 @@ function renderInvoiceTotals(inv, container){
   if (elGST) elGST.textContent = money(inv.gst) + " $";
   if (elQST) elQST.textContent = money(inv.qst) + " $";
   if (elTot) elTot.textContent = money(inv.total) + " $";
+  const block=container.querySelector("#jlInvoiceInterestSummary");
+  if(block){
+    const summary=jlInvoiceBalanceSummary(inv);
+    const values=summary?.eligible?{principal:summary.principalRemainingCents,accrued:summary.interestCents,received:summary.interestPaidCents,remaining:summary.interestRemainingCents,due:summary.dueCents}:{};
+    for(const key of ["principal","accrued","received","remaining","due"]){
+      const node=block.querySelector(`[data-interest-value="${key}"]`);
+      if(node)node.textContent=Number.isFinite(values[key])?money(values[key]/100)+" $":"À vérifier";
+    }
+    const days=block.querySelector("[data-interest-days]");
+    if(days)days.textContent=summary?.eligible?String(summary.daysLate):"—";
+    const waiver=container.querySelector("#jlWaiveInterestButton");
+    if(waiver)waiver.disabled=!summary?.eligible;
+  }
 }
 
 
@@ -6725,6 +6921,70 @@ function toggleInvoicePartialMenu(number){
   partial.style.display = partial.style.display === "block" ? "none" : "block";
 }
 
+function jlInvoiceBalanceSummary(inv){
+  return window.JLInvoiceInterestPreview?.balanceSummary(inv,new Date().toLocaleDateString("fr-CA"));
+}
+function jlInvoiceDisplayBalance(inv){
+  const summary=jlInvoiceBalanceSummary(inv);
+  if(window.JL_INTEREST_PAYMENT_READY===true&&jlInvoiceHasInterest(inv))return summary?.eligible?summary.dueCents/100:null;
+  return Math.max(0,Math.round((Number(inv.total||0)-Number(inv.paidAmount||0))*100)/100);
+}
+function jlInvoiceBalanceLabel(inv){
+  if(inv.status==="paid")return "—";
+  if(inv.status!=="partial"&&!(window.JL_INTEREST_PAYMENT_READY===true&&jlInvoiceHasInterest(inv)))return "—";
+  const due=jlInvoiceDisplayBalance(inv);
+  return due===null?"À vérifier":money(due)+" $";
+}
+function jlInvoiceHasInterest(inv){
+  return inv?.interestTerms?.enabled===true&&inv.interestTerms.accepted===true&&inv.interestTerms.waived!==true;
+}
+function jlWaiveInvoiceInterest(number){
+  loadInvoices();
+  const inv=INVOICES.find(i=>String(i.number)===String(number));
+  const engine=window.JLInvoiceInterestPreview;
+  if(window.JL_INTEREST_PAYMENT_READY!==true||!CLOUD_DATA_READY||CLOUD_SYNC_FAILED||CLOUD_SYNC_IN_PROGRESS||!ACTIVE_GARAGE_ID||!SUPABASE_USER?.id||!engine?.waiveInterest||!jlInvoiceHasInterest(inv)||inv.status==="paid"||inv.archived){alert("Annulation indisponible.");return;}
+  const today=new Date().toLocaleDateString("fr-CA");
+  const preview=engine.calculate(inv,today);
+  if(!preview.eligible||(inv.interestPayments||[]).length){alert("Annulation impossible : historique invalide ou intérêts déjà encaissés.");return;}
+  const reason=prompt("Raison de l’annulation définitive des intérêts de cette facture :");
+  if(reason===null)return;
+  const result=engine.waiveInterest(inv,today,reason);
+  if(!result.ok){alert("Annulation refusée : vérifier la raison et les paiements.");return;}
+  if(!confirm("Annuler définitivement les intérêts de cette facture (actuels : "+money(preview.interestCents/100)+" $) ? Le capital reste dû."))return;
+  Object.assign(inv,result.invoice);
+  saveInvoices();
+  renderInvoiceList();
+  if(typeof renderDashboard==="function")renderDashboard();
+  openInvoiceEditModal(inv.number);
+}
+function jlInvoiceInterestPayment(inv,method,partial){
+  if(!jlInvoiceHasInterest(inv))return false;
+  if(window.JL_INTEREST_PAYMENT_READY!==true){alert("Encaissement avec intérêts en préparation dans TEST. Aucun paiement enregistré.");return true;}
+  const engine=window.JLInvoiceInterestPreview;
+  const today=new Date().toLocaleDateString("fr-CA");
+  if(!CLOUD_DATA_READY||CLOUD_SYNC_FAILED||CLOUD_SYNC_IN_PROGRESS||!ACTIVE_GARAGE_ID||!SUPABASE_USER?.id||!engine?.applyPayment){
+    alert("Encaissement bloqué : données ou moteur d’intérêts indisponibles.");return true;
+  }
+  const full=engine.planPayment(inv,today);
+  if(!full.ok){alert("Encaissement bloqué : solde avec intérêts non vérifié.");return true;}
+  let amount=full.amountCents;
+  if(partial){
+    const entered=prompt("Montant payé (solde avec intérêts : "+money(amount/100)+" $) :", (amount/100).toFixed(2));
+    if(entered===null)return true;
+    const value=Number(entered.trim().replace(",","."));
+    amount=Math.round(value*100);
+    if(!Number.isFinite(value)||Math.abs(value*100-amount)>0.00001){alert("Montant invalide.");return true;}
+  }
+  const result=engine.applyPayment(inv,today,method,amount);
+  if(!result.ok){alert("Paiement invalide : aucun montant enregistré.");return true;}
+  if(!partial&&result.interestPaymentCents>0&&!confirm("Confirmer un encaissement de "+money(amount/100)+" $, dont "+money(result.interestPaymentCents/100)+" $ d’intérêts ?"))return true;
+  Object.assign(inv,result.invoice);
+  saveInvoices();
+  renderInvoiceList();
+  if(typeof renderDashboard==="function")renderDashboard();
+  openInvoiceEditModal(inv.number);
+  return true;
+}
 function payInvoiceWithMethod(number, method){
   // S03-F02 : aucune mutation avant validation complete.
   loadInvoices();
@@ -6735,6 +6995,7 @@ function payInvoiceWithMethod(number, method){
     return;
   }
 
+  if(jlInvoiceInterestPayment(inv,method,false))return;
   const validMethods = ["cash", "transfer", "card", "unspecified", "other"];
   if (!validMethods.includes(method)) {
     alert("Mode de paiement invalide : aucune modification enregistree.");
@@ -6782,6 +7043,13 @@ function payInvoiceWithMethod(number, method){
   
   /* ===================== WORK ORDERS (Bons de travail) ===================== */
 
+function jlCatalogEditableWO(){
+  if($("woDetailCard")?.style.display!=="block")return null;
+  const id=$("woEditId")?.value;
+  if(!id)return null;
+  const wo=WORKORDERS.find(w=>String(w.id)===String(id));
+  return wo && !wo.__fromHistory && CLOUD_DATA_READY && !CLOUD_SYNC_FAILED && woCanEditFinancials(wo)?wo:null;
+}
 function addServiceToCurrentWO(serviceId){
   // 1️⃣ Identifier le WO actuellement ouvert
   const woId = $("woEditId")?.value;
@@ -6790,9 +7058,9 @@ function addServiceToCurrentWO(serviceId){
     return;
   }
 
-  const wo = getActiveWOById(woId);
+  const wo = jlCatalogEditableWO();
   if (!wo) {
-    alert("Bon de travail introuvable.");
+    alert("Aucun bon de travail modifiable ouvert.");
     return;
   }
 
@@ -6829,10 +7097,10 @@ function addServiceToCurrentWO(serviceId){
   if(persistActiveWO(wo)===false){wo.labor.pop();woRenderLines(wo);return;}
   woRenderLines(wo);
 
-  alert(`Service "${srv.name}" ajouté au bon de travail.`);
+  jlShowSuccess(`Service "${srv.name}" ajouté au BT.`);
 }
 
-  function addPartToCurrentWO(partIndex){
+  function addPartToCurrentWO(partId){
   // 1️⃣ Identifier le WO actuellement ouvert
   const woId = $("woEditId")?.value;
   if (!woId){
@@ -6840,23 +7108,18 @@ function addServiceToCurrentWO(serviceId){
     return;
   }
 
-  const wo = getActiveWOById(woId);
+  const wo = jlCatalogEditableWO();
   if (!wo){
-    alert("Bon de travail introuvable.");
+    alert("Aucun bon de travail modifiable ouvert.");
     return;
   }
 
-  // 2️⃣ Récupérer la pièce
-  const part = PARTS[partIndex];
+  // 2️⃣ Récupérer la pièce par identifiant stable
+  const part = PARTS.find(p=>String(p.id)===String(partId));
   if (!part) return;
 
-  // 3️⃣ Demander la quantité
-  const qty = Number(prompt(
-    `Quantité pour "${part.name}" :`,
-    "1"
-  ));
-
-  if (!qty || qty <= 0) return;
+  // 3️⃣ Ajouter une unité par défaut; quantité modifiable dans le BT.
+  const qty = 1;
 
   // 4️⃣ Ajouter au WO (PAS à la facture)
   wo.parts.push({
@@ -6873,7 +7136,7 @@ function addServiceToCurrentWO(serviceId){
   if(persistActiveWO(wo)===false){wo.parts.pop();woRenderLines(wo);return;}
   woRenderLines(wo);
 
-  alert(`Pièce "${part.name}" ajoutée au bon de travail.`);
+  jlShowSuccess(`Pièce "${part.name}" ajoutée au BT.`);
 }
 
 
@@ -6904,9 +7167,7 @@ recalcInvoice(inv);
       </div>
 
             <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:15px;">
-        <button class="ghost" onclick="openInvoiceAsWorkOrder('${inv.number}')">
-          ✏️ Modifier
-        </button>
+        <button class="ghost jl-edit-icon" title="Modifier" aria-label="Modifier" onclick="openInvoiceAsWorkOrder('${inv.number}')"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg></button>
         <button onclick="printInvoice()">
           🖨️ Imprimer
         </button>
@@ -7143,7 +7404,7 @@ function woInvoiceMatchesWO(wo,invoice){
   });
 }
 function invoiceMayCorrectPartial(inv){
-  return !!inv && inv.status==="partial" && !inv.archived && !invoicePaymentMismatch(inv);
+  return !!inv && inv.status==="partial" && !inv.archived && !jlInvoiceHasInterest(inv) && !invoicePaymentMismatch(inv);
 }
 function invoiceCorrectionCandidate(inv,patch){
   if(!invoiceMayEditFinancials(inv)&&!invoiceMayCorrectPartial(inv))return null;
@@ -7914,7 +8175,7 @@ function jlWoRenderNotes(wo){
       +'<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><b>'+name+'</b>'
       +'<span class="muted" style="font-size:12px">'+escapeHTML(jlWoDate(note.createdAt))+changed+'</span></div>'
       +'<div style="white-space:pre-wrap;overflow-wrap:anywhere;margin-top:8px">'+body+'</div>'
-      +(own&&!note.timerReadOnly&&woCanEditNotes(wo)?'<button type="button" class="ghost" data-jl-note-edit="'+id+'" style="margin-top:6px">✏️ Modifier</button>':'')
+      +(own&&!note.timerReadOnly&&woCanEditNotes(wo)?'<button type="button" class="ghost jl-edit-icon" title="Modifier la note" aria-label="Modifier la note" data-jl-note-edit="'+id+'" style="margin-top:6px"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg></button>':'')
       +'</div>';
   });
   // Les notes originales n'ont pas d'auteur individuel connu : ne jamais en inventer un.
@@ -9359,6 +9620,27 @@ const confirmedTaxes = CLOUD_LAST_CONFIRMED_SNAPSHOT?.settings;
     throw Error("Taux de taxes du garage non confirmés : actualise avant de terminer le BT.");
   }
   recalcInvoice(invoice, false, confirmedTaxes);
+  // Conditions commerciales figées sur la SO approuvée, jamais sur les réglages courants.
+  if(wo.sourceQuoteId){
+    const {data:sourceQuote,error:sourceError}=await sb.from("garage_quotes")
+      .select("id,quote_number,status,content,converted_bt_id")
+      .eq("garage_id",expectedGarage).eq("id",String(wo.sourceQuoteId)).maybeSingle();
+    if(sourceError||!sourceQuote||sourceQuote.status!=="converted"||
+       !String(sourceQuote.converted_bt_id||"").trim()||
+       ![wo.id,wo.number].filter(v=>v!==null&&v!==undefined&&String(v).trim()).some(v=>String(v)===String(sourceQuote.converted_bt_id)))
+      throw Error("Soumission source non vérifiée : aucune facture créée.");
+    const terms=sourceQuote.content?.interestTerms;
+    if(sourceQuote.content?.approvalConfirmedAt&&terms?.enabled===true&&terms.accepted===true){
+      const candidate={enabled:true,accepted:true,annualRate:terms.annualRate,graceDays:terms.graceDays,
+        acceptedDate:terms.acceptedDate,sourceQuoteId:String(sourceQuote.id),sourceQuoteNumber:String(sourceQuote.quote_number)};
+      const preview=window.JLInvoiceInterestPreview?.calculate({...invoice,interestTerms:candidate},invoice.date);
+      if(!preview?.eligible)throw Error("Conditions d’intérêts source invalides : aucune facture créée.");
+      invoice.interestTerms=candidate;
+    }
+  }
+  if(ACTIVE_GARAGE_ID!==expectedGarage||SUPABASE_USER?.id!==expectedUser||
+     CLOUD_CHANGE_REVISION!==expectedRevision||!CLOUD_DATA_READY||hasUnconfirmedCloudChanges())
+    throw Error("Données modifiées pendant la lecture des conditions : opération annulée.");
 
   // S10 : transaction atomique pour le proprietaire du garage actif.
   // Les autres roles conservent temporairement le parcours existant.
@@ -9652,6 +9934,7 @@ if (locked){
     .forEach(btn => {
       if (
         btn.innerText.includes("Ajouter") ||
+        btn.classList.contains("jl-edit-icon") ||
         btn.innerText.includes("Modifier") ||
         btn.innerText.includes("🗑") ||
         btn.innerText.includes("✏️")
@@ -10837,12 +11120,15 @@ function initSettings(){
           if(status)status.textContent='Vérifie les taxes et le taux horaire.';
           return;
         }
+        const interestRate=Number($("jlInterestRate").value),interestDays=Number($("jlInterestDays").value);
+        if(!Number.isFinite(interestRate)||interestRate<0||interestRate>100||!Number.isInteger(interestDays)||interestDays<0||interestDays>365||($("jlInterestEnabled").checked&&interestRate<=0)){if(status)status.textContent="Vérifie le taux annuel et le délai des intérêts.";return;}
         const previousRate=Number(SETTINGS.defaultHourlyRate || 0);
         SETTINGS.garageName=$('settingGarageName').value.trim() || SETTINGS.garageName;
         SETTINGS.gst=gst;
         SETTINGS.qst=qst;
         SETTINGS.defaultHourlyRate=rate;
         SETTINGS.quoteValidityDays=days;
+        SETTINGS.invoiceInterest={enabled:$("jlInterestEnabled").checked,annualRate:interestRate,graceDays:interestDays};
         // Un changement de taux met à jour les services horaires existants.
         // Ne jamais modifier les forfaits ni les lignes déjà inscrites dans les BT.
         let updatedServices=0;
@@ -11050,9 +11336,7 @@ function invoiceSortValue(inv,key){
     case "number":return String(inv.number||"");
     case "date":{const t=Date.parse(inv.date||"");return Number.isFinite(t)?t:null;}
     case "client":return String(inv.customer||"");
-    case "balance":return inv.status==="partial"
-      ? Math.max(0,Math.round((Number(inv.total||0)-Number(inv.paidAmount||0))*100)/100)
-      : null;
+    case "balance":return jlInvoiceBalanceLabel(inv)==="—"?null:jlInvoiceDisplayBalance(inv);
     case "total":return Number(inv.total)||0;
     case "status":return String(inv.status||"");
     default:return "";
@@ -11093,7 +11377,7 @@ function renderInvoiceList(){
   const sorted=moduleSortRows(filtered,INVOICE_SORT_KEY,INVOICE_SORT_DIRECTION,invoiceSortValue);
   moduleRenderSortHeaders(table,INVOICE_SORT_KEY,INVOICE_SORT_DIRECTION);
   const counter=$("invoiceResultCount");
-  if(counter)counter.textContent=sorted.length+" facture"+(sorted.length!==1?"s":"")+" affichée"+(sorted.length!==1?"s":"");
+  if(counter)counter.textContent=sorted.length+" facture"+(sorted.length!==1?"s":"")+" au total";
 
   // 🔥 Condition vide APRÈS filtrage
   if (!sorted.length){
@@ -11128,7 +11412,7 @@ function renderInvoiceList(){
       <td>${inv.number}</td>
       <td>${inv.date || ""}</td>
       <td>${clientNameDisplay}</td>
-      <td class="invoice-balance" style="font-weight:700;color:var(--accent)">${inv.status==="partial"?money(Math.max(0,Math.round((Number(inv.total||0)-Number(inv.paidAmount||0))*100)/100))+" $":"—"}</td>
+      <td class="invoice-balance" style="font-weight:700;color:var(--accent)">${jlInvoiceBalanceLabel(inv)}</td>
       <td class="invoice-total">${money(inv.total)} $</td>
       <td class="invoice-status">
         <span class="status-badge ${
@@ -11169,7 +11453,7 @@ function updateInvoiceRow(inv){
   if (!row) return;
 
   const balanceCell=row.querySelector(".invoice-balance");
-  if(balanceCell)balanceCell.textContent=inv.status==="partial"?money(Math.max(0,Math.round((Number(inv.total||0)-Number(inv.paidAmount||0))*100)/100))+" $":"—";
+  if(balanceCell)balanceCell.textContent=jlInvoiceBalanceLabel(inv);
   // ✅ Total: dans ton tableau c'est la 5e colonne (index 4)
   const totalCell =
     row.querySelector(".invoice-total") ||
@@ -11816,7 +12100,7 @@ function renderVehiclesPage(){
   const sorted=moduleSortRows(filtered,VEHICLES_SORT.key,direction,vehicleSortValue);
   moduleRenderSortHeaders(table,VEHICLES_SORT.key,direction);
   const count=$("vehicleResultCount");
-  if(count)count.textContent=sorted.length+" véhicule"+(sorted.length!==1?"s":"")+" affiché"+(sorted.length!==1?"s":"");
+  if(count)count.textContent=sorted.length+" véhicule"+(sorted.length!==1?"s":"")+" au total";
   tbody.innerHTML="";
   if(!sorted.length){
     tbody.innerHTML='<tr><td colspan="9" class="muted" style="text-align:center;padding:20px;">Aucun véhicule ne correspond à la recherche.</td></tr>';
@@ -12197,6 +12481,7 @@ loadInvoices?.();
       <strong>${escapeHTML(clientName || client.name || '')}</strong>
       <h3 style="color:var(--accent);margin:12px 0 8px">🚗 ${escapeHTML([vehicle.year,vehicle.make,vehicle.model,vehicle.trim].filter(Boolean).join(' '))}</h3>
       <div id="s07VehicleDetailsForm" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px 12px;">
+        <label style="grid-column:1 / -1;min-width:0;font-size:13px">NIV / VIN<input data-s07-vehicle="vin" type="text" placeholder="17 caractères — remplissage automatique" autocomplete="off" spellcheck="false" value="${escapeHTML(String(vehicle.vin??''))}" style="width:100%;margin-top:4px;box-sizing:border-box"></label>
         <label style="min-width:0;font-size:13px">Année<input data-s07-vehicle="year" type="number" min="0" value="${escapeHTML(String(vehicle.year??''))}" style="width:100%;margin-top:4px;box-sizing:border-box"></label>
         <label style="min-width:0;font-size:13px">Marque<input data-s07-vehicle="make" type="text" value="${escapeHTML(String(vehicle.make??''))}" style="width:100%;margin-top:4px;box-sizing:border-box"></label>
         <label style="min-width:0;font-size:13px">Modèle<input data-s07-vehicle="model" type="text" value="${escapeHTML(String(vehicle.model??''))}" style="width:100%;margin-top:4px;box-sizing:border-box"></label>
@@ -12204,7 +12489,6 @@ loadInvoices?.();
         <label style="min-width:0;font-size:13px">Couleur<input data-s07-vehicle="color" type="text" value="${escapeHTML(String(vehicle.color??''))}" style="width:100%;margin-top:4px;box-sizing:border-box"></label>
         <label style="min-width:0;font-size:13px">Moteur<input data-s07-vehicle="engine" type="text" value="${escapeHTML(String(vehicle.engine??''))}" style="width:100%;margin-top:4px;box-sizing:border-box"></label>
         <label style="min-width:0;font-size:13px">Plaque<input data-s07-vehicle="plate" type="text" value="${escapeHTML(String(vehicle.plate??''))}" style="width:100%;margin-top:4px;box-sizing:border-box"></label>
-        <label style="min-width:0;font-size:13px">VIN / NIV<input data-s07-vehicle="vin" type="text" value="${escapeHTML(String(vehicle.vin??''))}" style="width:100%;margin-top:4px;box-sizing:border-box"></label>
         <label style="min-width:0;font-size:13px">Kilométrage<input data-s07-vehicle="km" type="number" min="0" value="${escapeHTML(String(vehicle.km??''))}" style="width:100%;margin-top:4px;box-sizing:border-box"></label>
         <label style="min-width:0;font-size:13px">Pneus<input data-s07-vehicle="tireSize" type="text" value="${escapeHTML(String(vehicle.tireSize??''))}" style="width:100%;margin-top:4px;box-sizing:border-box"></label>
         <label style="min-width:0;font-size:13px">Transmission<select data-s07-vehicle="transmission" style="width:100%;margin-top:4px"><option value="">—</option><option value="Automatique" ${vehicle.transmission==="Automatique"?'selected':''}>Automatique</option><option value="Manuelle" ${vehicle.transmission==="Manuelle"?'selected':''}>Manuelle</option><option value="CVT" ${vehicle.transmission==="CVT"?'selected':''}>CVT</option><option value="Autre" ${vehicle.transmission==="Autre"?'selected':''}>Autre</option></select></label>
@@ -12433,6 +12717,7 @@ function renderClientModal(id){
       <div>
         <h3 style="margin:10px 0 6px;color:var(--accent);">Véhicules</h3>
         <div id="clientVehiclesList" class="small"></div>
+        <div style="margin-top:8px;"><label>NIV / VIN</label><input id="vehVin" placeholder="17 caractères — remplissage automatique" autocomplete="off" spellcheck="false" style="width:100%;box-sizing:border-box;" /></div>
         <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
           <div style="flex:1;min-width:80px;"><label>Année</label><input id="vehYear" /></div>
           <div style="flex:1;min-width:120px;"><label>Marque</label><input id="vehMake" /></div>
@@ -12447,7 +12732,6 @@ function renderClientModal(id){
         </div>
         <div style="margin-top:6px;display:flex;gap:8px;flex-wrap:wrap;">
           <div style="flex:1;min-width:120px;"><label>Plaque</label><input id="vehPlate" /></div>
-          <div style="flex:1;min-width:150px;"><label>VIN</label><input id="vehVin" /></div>
           <div style="flex:1;min-width:80px;"><label>KM</label><input id="vehKm" type="number" /></div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
@@ -12490,7 +12774,7 @@ function renderClientModal(id){
           <div class="small">${v.notes||''}</div>
         </div>
         <div style="display:flex; gap:8px;">
-  <button class="ghost" data-role="edit-veh" data-index="${idx}">Modifier</button>
+  <button class="ghost jl-edit-icon" title="Modifier" aria-label="Modifier" data-role="edit-veh" data-index="${idx}"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg></button>
   <button class="ghost danger" data-index="${idx}" data-role="del-veh">Supprimer</button>
 </div>
       </div>
@@ -13003,6 +13287,75 @@ function s07SortServicesBy(key){
 }
 
 (function(){const style=document.createElement("style");style.textContent="\n/* S07-F09d : tableau Services sans barre horizontale, boutons compacts. */\n#servicesList .s07-service-actions button{font-size:12px;padding:7px 8px;white-space:nowrap;}\n#servicesList .s07-service-grid > *{min-width:0;}\n#servicesList .s07-service-grid .module-sort-button{max-width:100%;font-size:13px;padding:5px 6px;}\n@media(max-width:1150px){\n #servicesList .s07-service-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,.65fr) minmax(0,.55fr) minmax(0,.7fr) minmax(0,.7fr) minmax(350px,2.35fr)!important;gap:5px!important;font-size:12px!important;}\n #servicesList .s07-service-actions button{padding:5px 6px;font-size:11px;}\n}\n";document.head.appendChild(style);})();
+
+/* Phase 1 — édition directe des catalogues, sans modifier les documents existants. */
+function jlCatalogPatch(kind, original, values){
+  const name=String(values.name||"").trim();
+  if(!name)throw Error("Nom obligatoire.");
+  const number=(key)=>{const raw=String(values[key]??"").trim();const n=Number(raw);if(!raw||!Number.isFinite(n)||n<0)throw Error("Saisis un nombre positif ou zéro.");return n;};
+  if(kind==="part")return {...original,name,number:String(values.number||"").trim(),category:values.category,cost:number("cost"),price:number("price"),...(JL_STOCK_ENABLED?{qty:number("qty")}:{})};
+  const fixed=values.type==="fixed";
+  const hours=fixed?0:number("hours");
+  if(!fixed&&hours<=0)throw Error("Les heures doivent être supérieures à zéro.");
+  return {...original,name,desc:String(values.desc||"").trim(),category:values.category,priceFixed:fixed?number("priceFixed"):0,hours,rate:fixed?0:number("rate")};
+}
+function jlCatalogInline(button,kind,id){
+  const row=button.parentElement.parentElement;
+  const items=kind==="part"?PARTS:SERVICES;
+  const original=items.find(p=>String(p.id)===String(id));
+  if(!original||!row||row.dataset.jlEditing)return;
+  if(!CLOUD_DATA_READY||CLOUD_SYNC_FAILED){alert("La synchronisation doit être disponible avant de modifier le catalogue.");return;}
+  const list=row.parentElement;
+  if(list.querySelector("[data-jl-editing]")){list.querySelector("[data-jl-editing] input")?.focus();return;}
+  row.dataset.jlEditing="1";
+  const cells=[...row.children],actions=cells.at(-1),fields={};
+  const input=(index,key,value,type="text")=>{
+    const el=document.createElement("input");el.type=type;el.value=value??"";
+    if(type==="number"){el.min="0";el.step="any";}
+    el.setAttribute("aria-label",key);el.className="jl-catalog-inline-field";cells[index].replaceChildren(el);fields[key]=el;return el;
+  };
+  const select=(index,key,options,value)=>{
+    const el=document.createElement("select");el.className="jl-catalog-inline-field";el.setAttribute("aria-label",key);
+    for(const [v,label] of options){const o=document.createElement("option");o.value=v;o.textContent=label;el.append(o);}
+    if(value&&!Array.from(el.options).some(o=>o.value===value)){const o=document.createElement("option");o.value=value;o.textContent=value;el.append(o);}
+    el.value=value;cells[index].replaceChildren(el);fields[key]=el;return el;
+  };
+  input(0,"name",original.name);
+  input(1,kind==="part"?"number":"desc",kind==="part"?original.number:original.desc);
+  const cat=$ (kind==="part"?"partInvCategory":"srvCategory");
+  select(2,"category",Array.from(cat?.options||[]).map(o=>[o.value,o.textContent]),original.category||"Divers");
+  if(kind==="part"){
+    let i=3;if(JL_STOCK_ENABLED)input(i++,"qty",original.qty??0,"number");
+    input(i++,"cost",original.cost??0,"number");input(i++,"price",original.price??0,"number");
+  }else{
+    const fixed=Number(original.priceFixed)>0||!(Number(original.hours)>0);
+    const type=select(3,"type",[["fixed","Forfait"],["hourly","Horaire"]],fixed?"fixed":"hourly");
+    const hours=input(4,"hours",original.hours||0,"number"),rate=input(5,"rate",original.rate||0,"number"),price=input(6,"priceFixed",fixed?original.priceFixed??0:0,"number");
+    const refresh=()=>{const f=type.value==="fixed";hours.disabled=rate.disabled=f;price.disabled=!f;if(!f)price.value=(Number(hours.value||0)*Number(rate.value||0)).toFixed(2);};
+    type.addEventListener("change",refresh);hours.addEventListener("input",refresh);rate.addEventListener("input",refresh);refresh();
+  }
+  const render=kind==="part"?renderPartsList:renderServicesList;
+  const save=()=>{
+    if(!CLOUD_DATA_READY||CLOUD_SYNC_FAILED){message.textContent="Synchronisation indisponible.";return;}
+    const current=kind==="part"?PARTS:SERVICES;
+    const index=current.findIndex(p=>String(p.id)===String(id));
+    if(index<0){message.textContent="Cette ligne n'existe plus.";return;}
+    try{
+      const next=jlCatalogPatch(kind,current[index],Object.fromEntries(Object.entries(fields).map(([k,v])=>[k,v.value])));
+      const before=current[index];current[index]=next;
+      try{(kind==="part"?saveParts:saveServices)();}catch(err){current[index]=before;throw err;}
+      render();
+      const status=$(kind==="part"?"s08PartListStatus":"s07ServiceSaveStatus")||$(kind==="part"?"partResultCount":"serviceResultCount");
+      if(status){const notice=document.createElement("span");notice.textContent=" · ✓ Enregistré localement";notice.style.color="#61d99a";status.append(notice);setTimeout(()=>notice.remove(),3500);}
+    }catch(err){message.textContent=err.message||"Enregistrement impossible.";}
+  };
+  const make=(label,title,fn)=>{const b=document.createElement("button");b.type="button";b.className="ghost jl-edit-icon";b.textContent=label;b.title=title;b.setAttribute("aria-label",title);b.addEventListener("click",fn);return b;};
+  const message=document.createElement("span");message.style.cssText="color:#ff8080;font-size:11px;white-space:normal;grid-column:1/-1;";message.setAttribute("role","status");
+  actions.replaceChildren(make("✓","Enregistrer",save),make("×","Annuler",render));row.append(message);
+  row.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.matches("input")){e.preventDefault();save();}else if(e.key==="Escape"){e.preventDefault();render();}});
+  fields.name.focus();fields.name.select();
+}
+
 function renderServicesList(){
   const list=$("servicesList");
   if(!list)return;
@@ -13027,7 +13380,7 @@ function renderServicesList(){
     if(["hours","rate"].includes(key))return isFixed(s)?null:Number(s[key]||0);
     return String(s[key]||"");
   });
-  const gridStyle="display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,.65fr) minmax(0,.6fr) minmax(0,.8fr) minmax(0,.85fr) minmax(350px,2.35fr);gap:8px;align-items:center;width:100%;box-sizing:border-box;";
+  const gridStyle="display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1.4fr) minmax(0,1fr) minmax(0,.65fr) minmax(0,.6fr) minmax(0,.8fr) minmax(0,.85fr) "+(jlCatalogEditableWO()?"minmax(260px,1.8fr)":"minmax(90px,.65fr)")+";gap:8px;align-items:center;width:100%;box-sizing:border-box;";
   const header=(key,label,align="left")=>{
     const active=S07_SERVICE_SORT_KEY===key;
     const arrow=active?(S07_SERVICE_SORT_DIRECTION==="asc"?"▲":"▼"):"↕";
@@ -13051,9 +13404,9 @@ function renderServicesList(){
       <span style="text-align:right;white-space:nowrap">${fixed?"—":money(s.rate)+" $"}</span>
       <span style="text-align:right;white-space:nowrap">${money(amount(s))} $</span>
       <div class="s07-service-actions" style="display:flex;justify-content:flex-end;gap:4px;align-items:center;flex-wrap:nowrap;min-width:0;white-space:nowrap;">
-        <button class="ghost" onclick="editService('${id}')">Modifier</button>
-        <button class="ghost danger" onclick="deleteService('${id}')">Supprimer</button>
-        <button onclick="addServiceToCurrentWO('${id}')">+ Bon de travail</button>
+        <button class="ghost jl-edit-icon" title="Modifier" aria-label="Modifier" onclick="jlCatalogInline(this,'service','${id}')"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg></button>
+        <button type="button" class="ghost danger" title="Supprimer le service" aria-label="Supprimer le service" onclick="deleteService('${id}')">🗑</button>
+        ${jlCatalogEditableWO()?`<button onclick="addServiceToCurrentWO('${id}')">+ Bon de travail</button>`:""}
       </div>
     </div>`;
   });
@@ -13106,7 +13459,7 @@ function renderPartsList(){
   );
   // S07-F09a : mêmes colonnes et dimensions pour toutes les pièces.
   // Ne modifier que le rendu : recherche, tri, stock et actions restent intacts.
-  const colStyle="display:grid;grid-template-columns: minmax(185px,2fr) minmax(110px,1.1fr) minmax(115px,1.1fr) "+(JL_STOCK_ENABLED?"75px ":"")+"100px 100px 85px minmax(305px,auto);gap:12px;align-items:center;min-width:"+(JL_STOCK_ENABLED?"1180":"1093")+"px;";
+  const colStyle="display:grid;grid-template-columns: minmax(185px,2fr) minmax(110px,1.1fr) minmax(115px,1.1fr) "+(JL_STOCK_ENABLED?"75px ":"")+"100px 100px 85px "+(jlCatalogEditableWO()?"minmax(250px,auto)":"minmax(90px,auto)")+";gap:12px;align-items:center;min-width:"+((JL_STOCK_ENABLED?1180:1093)-(jlCatalogEditableWO()?55:180))+"px;";
   list.style.overflowX="auto";
   const header=(key,label,align="left")=>{
     const active=S07_PART_SORT_KEY===key;
@@ -13130,9 +13483,9 @@ function renderPartsList(){
         <span style="text-align:right;white-space:nowrap">${money(p.price)} $</span>
         <span style="text-align:right;white-space:nowrap">${calcMargin(p.cost,p.price)}%</span>
         <div style="display:flex;justify-content:flex-end;align-items:center;gap:6px;white-space:nowrap;">
-          <button class="ghost" onclick="editPart('${id}')">Modifier</button>
-          <button class="ghost danger" onclick="deletePart('${id}')">Supprimer</button>
-          <button onclick="addPartToCurrentWO('${id}')">+ Bon de travail</button>
+          <button class="ghost jl-edit-icon" title="Modifier" aria-label="Modifier" onclick="jlCatalogInline(this,'part','${id}')"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg></button>
+          <button type="button" class="ghost danger" title="Supprimer la pièce" aria-label="Supprimer la pièce" onclick="deletePart('${id}')">🗑</button>
+          ${jlCatalogEditableWO()?`<button onclick="addPartToCurrentWO('${id}')">+ Bon de travail</button>`:""}
         </div>
       </div>`;
   });
@@ -13633,6 +13986,36 @@ function historyInvoiceValue(inv,key){
 }
 
 /* ===================== HISTORIQUE & DASHBOARD ===================== */
+// Pagination visuelle uniquement : recherche et totaux sur toutes les lignes disponibles.
+var jlHistoryPages;
+function jlHistoryVisible(key,rows,render){
+  const states=jlHistoryPages||(jlHistoryPages={});
+  const signature=JSON.stringify([$("historySearch")?.value||"",$("filterClient")?.value||"",$("filterVehicle")?.value||"",key==="quote"?null:S05_HISTORY_SORT[key]]);
+  let state=states[key];
+  if(!state||state.signature!==signature)state=states[key]={signature,limit:20};
+  const table=$(key==="quote"?"historyQuoteTable":key==="wo"?"historyWOTable":"historyTable");
+  let footer=$("jlHistoryMore_"+key);
+  if(!footer){
+    footer=document.createElement("div");footer.id="jlHistoryMore_"+key;
+    footer.style.cssText="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap";
+    table.insertAdjacentElement("afterend",footer);
+  }
+  const shown=Math.min(rows.length,state.limit);
+  footer.replaceChildren();
+  if(rows.length>20){
+    const label=document.createElement("span");label.className="muted";label.textContent=shown+" / "+rows.length;
+    footer.append(label);
+    if(shown<rows.length){
+      const more=document.createElement("button");more.type="button";more.className="ghost";more.textContent="+ Afficher "+Math.min(20,rows.length-shown)+" autres";
+      more.onclick=()=>{state.limit+=20;render();};footer.append(more);
+    }
+    if(state.limit>20){
+      const less=document.createElement("button");less.type="button";less.className="ghost";less.textContent="Réduire";
+      less.onclick=()=>{state.limit=20;render();};footer.append(less);
+    }
+  }
+  return rows.slice(0,state.limit);
+}
 function renderHistoryTable(){
   const tbody = document.querySelector('#historyTable tbody');
   if (!tbody) return;
@@ -13659,9 +14042,11 @@ function renderHistoryTable(){
   moduleRenderSortHeaders($("historyTable"),sorting.key,sorting.direction);
   const counter=$("historyInvoiceResultCount");
   if(counter)counter.textContent=sorted.length+" facture"+(sorted.length!==1?"s":"")+" archivée"+(sorted.length!==1?"s":"")+" affichée"+(sorted.length!==1?"s":"");
+  const visible=jlHistoryVisible("invoice",sorted,renderHistoryTable);
+  const visibleSet=new Set(visible);
   sorted.forEach(inv => {
 
-      const tr = document.createElement("tr");
+      
 
       const wo = WORKORDERS.find(w =>
         String(w.number) === String(inv.workOrderNumber)
@@ -13671,7 +14056,8 @@ function renderHistoryTable(){
 
       totalFacture += Number(inv.total || 0);
       totalProfit += Number(profit || 0);
-
+      if(!visibleSet.has(inv))return;
+      const tr=document.createElement("tr");
       tr.innerHTML = `
         <td>
           <button class="ghost" onclick="openInvoiceEditModal('${inv.number}')">
@@ -13705,7 +14091,7 @@ function renderHistoryTable(){
 
   totalRow.innerHTML = `
     <td colspan="4" style="text-align:right;padding-right:20px;">
-      TOTAL
+      TOTAL DES RÉSULTATS
     </td>
     <td style="text-align:right;">
       ${money(totalFacture)} $
@@ -13795,7 +14181,7 @@ const sorted=moduleSortRows(filtered,sort.key,sort.direction,historyWOValue);
 moduleRenderSortHeaders($("historyWOTable"),sort.key,sort.direction);
 const count=$("historyWOResultCount");
 if(count)count.textContent=sorted.length+" bon"+(sorted.length!==1?"s":"")+" de travail archivé"+(sorted.length!==1?"s":"")+" affiché"+(sorted.length!==1?"s":"");
-sorted.forEach(wo => {
+jlHistoryVisible("wo",sorted,renderHistoryWOTable).forEach(wo => {
   const tr = document.createElement("tr");
 
   const total  = calcWorkOrderTotal(wo);
@@ -13920,12 +14306,12 @@ function setWorkOrderReadOnlyMode(){
 if ($("filterClient")) {
   $("filterClient").onchange = () => {
     renderDashboard();     // Met à jour la liste des véhicules selon le client
-    renderHistoryTable();  // Rafraîchit le tableau
+    renderHistoryTable();renderHistoryWOTable();  // Rafraîchit les deux tableaux
   };
 }
 
 if ($("filterVehicle")) {
-  $("filterVehicle").onchange = renderHistoryTable;
+  $("filterVehicle").onchange = ()=>{renderHistoryTable();renderHistoryWOTable();};
 }
 
 
@@ -15680,10 +16066,10 @@ async function dashboardRefreshPendingQuotes(){
           "Montant : "+money(Number(d.totalCents||0)/100)+" $",
         onClick:()=>jlDashboardOpenQuote(q.id)};
     };
-    jlDashboardFillList("jlDashboardQuotesBox",unapproved.slice(0,5).map(quoteItem),
+    jlDashboardFillList("jlDashboardQuotesBox",unapproved.map(quoteItem),
       "Aucune soumission envoyée en attente d'accord.");
     jlDashboardFillList("jlDashboardUnplanned",approved.filter(q=>
-      !q.content?.appointment?.date).slice(0,5).map(quoteItem),
+      !q.content?.appointment?.date).map(quoteItem),
       "Aucun rendez-vous à planifier.");
     const status=document.getElementById("jlCalendarStatus");
     if(status)status.textContent=rows.length>=500
@@ -15705,12 +16091,16 @@ async function dashboardRefreshPendingQuotes(){
 
 // Lignes cliquables sans HTML interpolé : titres provenant des données
 // affichés avec textContent, jamais interprétés comme du code.
+var jlDashboardExpandedLists;
 function jlDashboardFillList(id,items,emptyMessage){
   const target=document.getElementById(id);if(!target)return;
   target.replaceChildren();
   if(!items.length){const p=document.createElement("span");p.className="muted";
     p.textContent=emptyMessage;target.append(p);return;}
-  for(const item of items){
+  const compact=["jlDashboardQuotesBox","jlDashboardUnplanned","lastInvoicesBox","lastWorkOrdersBox"].includes(id);
+  const expanded=jlDashboardExpandedLists||(jlDashboardExpandedLists={});
+  const visible=compact&&!expanded[id]?items.slice(0,5):items;
+  for(const item of visible){
     const row=document.createElement("button");row.type="button";
     row.className="jl-dashboard-row";
     if(/^overdue(?:60|45|30|14|7|3|1)$/.test(String(item.kind||"")))
@@ -15731,6 +16121,13 @@ function jlDashboardFillList(id,items,emptyMessage){
       detail.title=item.detail;row.append(detail);}
     if(typeof item.onClick==="function")row.addEventListener("click",item.onClick);
     target.append(row);
+  }
+  if(compact&&items.length>5){
+    const more=document.createElement("button");more.type="button";more.className="ghost";
+    more.style.cssText="width:100%;margin-top:4px;font-size:12px";
+    more.textContent=expanded[id]?"− Réduire":"+ "+(items.length-5)+" autres";
+    more.setAttribute("aria-expanded",String(!!expanded[id]));
+    more.onclick=()=>{expanded[id]=!expanded[id];jlDashboardFillList(id,items,emptyMessage);};target.append(more);
   }
 }
 function jlDashboardOpenInvoice(number){
@@ -15763,10 +16160,12 @@ WORKORDERS = loadArrayFromStorage(STORAGE.workorders);
 // ===== REVENUS = FACTURES ARCHIVÉES SEULEMENT =====
 const archivedInvoices = (INVOICES || []).filter(inv => inv.archived === true);
 
+const interestReport=jlFinanceInterestReceipts();
+const interestRevenue=interestReport.entries.reduce((sum,p)=>sum+p.amountCents,0)/100;
 const revenue = archivedInvoices.reduce(
   (sum, inv) => sum + Number(inv.total || 0),
   0
-);
+)+interestRevenue;
 
 
   const clientsCount=CLIENTS.length;
@@ -15786,7 +16185,7 @@ const woInProgressCount = WORKORDERS.filter(
   if ($('statWOInProgress')) {
   $('statWOInProgress').innerText = woInProgressCount;
 }
-  if($('dashTotalRevenue')) $('dashTotalRevenue').innerText = money(revenue) + ' $';
+  if($('dashTotalRevenue')) $('dashTotalRevenue').innerText = interestReport.invalid.length?'—':money(revenue) + ' $';
 
   // === PROFITS TOTAUX (WO dont facture payée seulement) ===
 const paidWorkOrders = WORKORDERS.filter(wo => {
@@ -15804,7 +16203,7 @@ const totalProfit = paidWorkOrders.reduce((sum, wo) => {
 
 
 if ($('dashTotalProfit')) {
-  $('dashTotalProfit').innerText = money(totalProfit) + ' $';
+  $('dashTotalProfit').innerText = interestReport.invalid.length?'—':money(totalProfit+interestRevenue) + ' $';
 }
   
   // Main-d'œuvre de TOUS les BT : durée exacte pour les lignes du minuteur,
@@ -15912,18 +16311,18 @@ if ($("lastNotesBox")) {
   
     /* ===== Dernières factures : statut et solde en lecture seule ===== */
 const recentInvoices=(INVOICES||[]).filter(inv=>inv&&inv.archived!==true)
-  .sort((a,b)=>Date.parse(b.date||"")-Date.parse(a.date||"")).slice(0,5);
+  .sort((a,b)=>Date.parse(b.date||"")-Date.parse(a.date||""));
 jlDashboardFillList("lastInvoicesBox",recentInvoices.map(inv=>{
   const linked=WORKORDERS.find(w=>String(w.number)===String(inv.workOrderNumber||inv.referenceWO||""));
   const vehicle=String(inv.vehicle||linked?.vehicleLabel||"").trim();
   const status=String(inv.status||"unpaid").toLowerCase();
   const paid=Number(inv.paidAmount||0);
   const total=Number(inv.total||0);
-  const balance=Math.max(0,total-(Number.isFinite(paid)?paid:0));
+  const balance=jlInvoiceDisplayBalance(inv);
   return {
     title:"#"+String(inv.number||"—")+" · "+money(total)+" $",
     subtitle:String(inv.customer||"Client inconnu")+(vehicle?" · "+vehicle:""),
-    detail:(inv.date?String(inv.date)+" · ":"")+"Solde : "+money(balance)+" $",
+    detail:(inv.date?String(inv.date)+" · ":"")+"Solde : "+(balance===null?"À vérifier":money(balance)+" $"),
     badge:status==="paid"?"Payée":status==="partial"?"Partielle":"Impayée",
     kind:status==="paid"?"paid":status==="partial"?"partial":"overdue",
     onClick:()=>jlDashboardOpenInvoice(inv.number)
@@ -15932,7 +16331,7 @@ jlDashboardFillList("lastInvoicesBox",recentInvoices.map(inv=>{
 
 /* ===== BT en cours : estimation pièces et main-d'œuvre, sans taxes ===== */
 const activeWO=WORKORDERS.filter(w=>w?.status==="en_cours")
-  .sort((a,b)=>Date.parse(b.date||"")-Date.parse(a.date||"")).slice(0,5);
+  .sort((a,b)=>Date.parse(b.date||"")-Date.parse(a.date||""));
 jlDashboardFillList("lastWorkOrdersBox",activeWO.map(wo=>{
   const parts=(Array.isArray(wo.parts)?wo.parts:[]).reduce((total,p)=>
     total+Number(p.qty||0)*Number(p.rate||0),0);
@@ -15965,8 +16364,8 @@ const datedUnpaid=activeInvoices.filter(inv=>
   const days=Math.floor((Date.UTC(today.getFullYear(),today.getMonth(),today.getDate())-
     Date.UTC(invoiceDate.getFullYear(),invoiceDate.getMonth(),invoiceDate.getDate()))/86400000);
   const total=Number(inv.total||0),paid=Number(inv.paidAmount||0);
-  const balance=Math.max(0,total-(Number.isFinite(paid)?paid:0));
-  return days>=1&&Number.isFinite(total)&&balance>=0.005?{inv,days,balance}:null;
+  const balance=jlInvoiceDisplayBalance(inv);
+  return days>=1&&Number.isFinite(total)&&(balance===null||balance>=0.005)?{inv,days,balance}:null;
 }).filter(Boolean).sort((a,b)=>b.days-a.days||
   String(a.inv.date||"").localeCompare(String(b.inv.date||""))||
   String(a.inv.number||"").localeCompare(String(b.inv.number||""),"fr",{numeric:true}));
@@ -15974,7 +16373,7 @@ const visibleUnpaid=jlDashboardOverdueExpanded?datedUnpaid:datedUnpaid.slice(0,5
 jlDashboardFillList("jlDashboardOldInvoicesBox",visibleUnpaid.map(({inv,days,balance})=>{
   const tier=invoiceAgeTiers.find(threshold=>days>=threshold)||1;
   return {
-    title:"#"+String(inv.number||"—")+" · "+money(balance)+" $ à recevoir",
+    title:"#"+String(inv.number||"—")+" · "+(balance===null?"Solde à vérifier":money(balance)+" $ à recevoir"),
     subtitle:String(inv.customer||"Client inconnu"),
     detail:days+" jour"+(days>1?"s":"")+" depuis la facture"+
       (String(inv.status||"").toLowerCase()==="partial"?" · paiement partiel":""),
@@ -16062,6 +16461,10 @@ if(unpaidBox&&(remainingUnpaid>0||jlDashboardOverdueExpanded)){
 // Revenu mensuel : une facture n'entre dans le graphique qu'au mois où son solde est payé.
 // Anciens dossiers : utiliser le dernier paiement, sinon paidDate, et en dernier recours
 // la date de facture si aucun historique de paiement n'est disponible.
+function jlFinanceInterestReceipts(){
+  const engine=window.JLInvoiceInterestPreview;
+  return engine?.receiptEntries(INVOICES,new Date().toLocaleDateString("fr-CA"))||{entries:[],invalid:(INVOICES||[]).filter(i=>i?.interestPayments?.length).map(i=>i.number)};
+}
 function monthlyInvoiceSettlementDate(inv){
   if(String(inv?.status||"").toLowerCase()!=="paid")return "";
   const validDate=value=>{
@@ -16075,7 +16478,7 @@ function monthlyInvoiceSettlementDate(inv){
   const payments=Array.isArray(inv.payments)?inv.payments:[];
   // Les paiements sont ajoutés dans l'ordre et le dernier solde termine la facture.
   const finalPayment=payments.length?validDate(payments[payments.length-1]?.date):"";
-  return finalPayment||validDate(inv.paidDate)||validDate(inv.date);
+  return (inv.interestTerms?.accepted===true?validDate(inv.paidDate):"")||finalPayment||validDate(inv.paidDate)||validDate(inv.date);
 }
 
 
@@ -16172,14 +16575,17 @@ function renderMonthlyRevenueChart(){
       const labor=wo&&Array.isArray(wo.labor)?wo.labor:null;
       const laborRevenue=labor&&labor.every(line=>finite(Number(s06LaborLineAmount(line))))?
         labor.reduce((n,line)=>n+Number(s06LaborLineAmount(line)),0):null;
-      return {date,total:finite(total)?total:null,tax:knownTaxes?gst+qst:null,
+      return {date,total:finite(total)?total:null,tax:knownTaxes?gst+qst:null,gst:knownTaxes?gst:null,qst:knownTaxes?qst:null,
         sales:finite(sales)?sales:null,cost:finite(cost)?cost:null,
         profit:finite(sales)&&finite(cost)?sales-cost:null,
         partsProfit:finite(partsProfit)?partsProfit:null,
         laborRevenue:finite(laborRevenue)?laborRevenue:null};
     }).filter(Boolean);
   const currentYear=String(new Date().getFullYear());
-  const years=[...new Set(paid.map(x=>x.date.slice(0,4)).concat(currentYear))].sort().reverse();
+  const interestReport=jlFinanceInterestReceipts();
+  const interestEntries=interestReport.entries;
+  const supplierBills=(Array.isArray(SETTINGS?.supplierBills)?SETTINGS.supplierBills:[]).filter(e=>e&&typeof e.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&[e.sub,e.gst,e.qst,e.total].every(Number.isSafeInteger));
+  const years=[...new Set(paid.map(x=>x.date.slice(0,4)).concat(interestEntries.map(x=>x.date.slice(0,4)),supplierBills.map(x=>x.date.slice(0,4)),jlSubcontractEntries().map(x=>x.date.slice(0,4)),currentYear))].sort().reverse();
   const previousYear=yearSelect.value;
   yearSelect.replaceChildren(...years.map(y=>new Option(y,y)));
   yearSelect.value=years.includes(previousYear)?previousYear:(years.find(y=>paid.some(x=>x.date.startsWith(y)))||currentYear);
@@ -16201,7 +16607,12 @@ function renderMonthlyRevenueChart(){
   const filteredExpenses=expenses.filter(e=>mode==="all"||
     (mode==="year"?e.date.startsWith(selectedYear):e.date.startsWith(selectedYear+"-"+month)));
   const subcontractTotal=filteredExpenses.reduce((n,e)=>n+Number(e.amount||0),0);
-  const knownProfit=complete("profit"),sales=sum("sales"),costs=sum("cost"),profit=sum("profit");
+  const filteredInterest=interestEntries.filter(e=>mode==="all"||
+    (mode==="year"?e.date.startsWith(selectedYear):e.date.startsWith(selectedYear+"-"+month)));
+  const interestTotal=filteredInterest.reduce((n,e)=>n+e.amountCents,0)/100;
+  const interestKnown=interestReport.invalid.length===0;
+  const knownProfit=complete("profit")&&interestKnown,sales=sum("sales"),costs=sum("cost"),profit=sum("profit")+interestTotal;
+  set("jlFinanceInterest",interestKnown?dollars(interestTotal):"—");
   set("annualPaidTotal",knownPaid?dollars(total):"—");
   set("jlFinanceTaxes",complete("tax")?dollars(sum("tax")):"—");
   set("jlFinanceSales",knownSales?dollars(sales):"—");
@@ -16215,22 +16626,38 @@ function renderMonthlyRevenueChart(){
   set("jlFinancePartsProfit",complete("partsProfit")?dollars(sum("partsProfit")):"—");
   set("jlFinanceLaborProfit",complete("laborRevenue")?dollars(sum("laborRevenue")):"—");
   set("jlFinanceMargin",knownProfit&&knownSales&&sales>0?
-    (profit/sales*100).toLocaleString("fr-CA",{maximumFractionDigits:1,minimumFractionDigits:1})+" %":"—");
+    ((profit-interestTotal)/sales*100).toLocaleString("fr-CA",{maximumFractionDigits:1,minimumFractionDigits:1})+" %":"—");
   set("jlFinanceCount",String(filtered.length));
   set("jlFinanceAverage",knownSales&&filtered.length?dollars(sales/filtered.length):"—");
 
+  const selectedBills=supplierBills.filter(e=>mode==="all"||e.date.startsWith(mode==="year"?selectedYear:selectedYear+"-"+month));
+  const billSign=e=>e.kind==="credit"?-1:1;
+  const billSum=(rows,key)=>rows.reduce((n,e)=>n+billSign(e)*Math.abs(e[key]),0)/100;
+  const grossBills=selectedBills.filter(e=>e.kind!=="credit"),creditBills=selectedBills.filter(e=>e.kind==="credit");
+  const supplierGross=billSum(grossBills,"sub"),supplierNet=billSum(selectedBills,"sub");
+  set("jlFinanceSupplierGross",dollars(supplierGross));set("jlFinanceSupplierCredits",dollars(-billSum(creditBills,"sub")));set("jlFinanceSupplierNet",dollars(supplierNet));set("jlFinanceSupplierCount",String(grossBills.length));set("jlFinanceSupplierAverage",grossBills.length?dollars(supplierGross/grossBills.length):"—");
+  const ranked=new Map();for(const e of selectedBills){const name=String(e.supplier||"").trim(),key=name.toLocaleLowerCase("fr-CA");const old=ranked.get(key)||{name,value:0};old.value+=billSign(e)*Math.abs(e.sub)/100;ranked.set(key,old);}
+  set("jlFinanceSupplierUnique",String(ranked.size));
+  const renderBars=(id,items)=>{const el=document.getElementById(id);if(!el)return;el.replaceChildren();if(!items.length){el.textContent="Aucune donnée pour cette période.";return;}const max=Math.max(1,...items.map(e=>Math.abs(e.value)));for(const e of items){const row=document.createElement("div");row.style.cssText="display:grid;grid-template-columns:minmax(100px,1fr) 3fr minmax(95px,auto);align-items:center;gap:8px;margin:6px 0";const name=document.createElement("span");name.textContent=e.name;const track=document.createElement("div");track.style.cssText="background:#333;height:10px;border-radius:4px";const bar=document.createElement("div");bar.style.cssText="height:100%;border-radius:4px;background:"+(e.value<0?"#e57373":"#e8bd45")+";width:"+Math.abs(e.value)/max*100+"%";track.append(bar);const value=document.createElement("strong");value.textContent=dollars(e.value);row.append(name,track,value);el.append(row);}};
+  renderBars("jlFinanceSupplierRanking",[...ranked.values()].sort((a,b)=>b.value-a.value));
+  const trendKeys=mode==="all"?years.slice().reverse():mode==="month"?[selectedYear+"-"+month]:Array.from({length:12},(_,i)=>selectedYear+"-"+String(i+1).padStart(2,"0"));
+  renderBars("jlFinanceSupplierTrend",trendKeys.map(key=>({name:key,value:billSum(supplierBills.filter(e=>e.date.startsWith(key)),"sub")})));
+  const purchaseGST=billSum(selectedBills,"gst"),purchaseQST=billSum(selectedBills,"qst");
+  set("jlFinanceSalesGST",complete("gst")?dollars(sum("gst")):"—");set("jlFinanceSalesQST",complete("qst")?dollars(sum("qst")):"—");set("jlFinancePurchaseGST",dollars(purchaseGST));set("jlFinancePurchaseQST",dollars(purchaseQST));set("jlFinanceNetTax",complete("tax")?dollars(sum("tax")-purchaseGST-purchaseQST):"—");
+  const tabs=document.getElementById("jlFinanceTabs");if(tabs){const apply=tab=>{for(const b of tabs.querySelectorAll("[data-finance-tab]")){const active=b.dataset.financeTab===tab;b.setAttribute("aria-selected",String(active));b.classList.toggle("ghost",!active);}for(const panel of tabs.parentElement.querySelectorAll("[data-jl-finance-panel]")){const active=panel.dataset.jlFinancePanel.split(" ").includes(tab);panel.hidden=!active;panel.style.display=active?"":"none";}};for(const b of tabs.querySelectorAll("[data-finance-tab]"))b.onclick=()=>apply(b.dataset.financeTab);apply(tabs.querySelector('[aria-selected="true"]')?.dataset.financeTab||"general");}
   const missingPaid=filtered.filter(x=>!finite(x.total)).length;
   const missingTax=filtered.filter(x=>!finite(x.sales)).length;
   const missingWO=filtered.filter(x=>!finite(x.cost)).length;
   const caveat=document.getElementById("jlFinanceCaveat");
   if(caveat){
     const gaps=[];
+    if(!interestKnown)gaps.push("historique d’intérêts non vérifiable");
     if(missingPaid)gaps.push(missingPaid+" facture(s) sans total historique vérifiable");
     if(missingTax)gaps.push(missingTax+" facture(s) sans taxes historiques vérifiables");
     if(missingWO)gaps.push(missingWO+" facture(s) sans coût de pièces associé à un BT");
     if(!complete("partsProfit")||!complete("laborRevenue"))gaps.push("détail du profit pièces / main-d'œuvre non vérifiable pour certaines factures");
     caveat.textContent=(gaps.length?"Données incomplètes : "+gaps.join(" ; ")+". Les valeurs non vérifiables sont indiquées par « — ». ":"")+
-      "Profit brut estimé = ventes hors taxes moins coût des pièces des BT. Le profit après sous-traitance retire uniquement les dépenses saisies manuellement; il ne tient pas compte des salaires ni des autres frais généraux. Les factures partielles ne sont pas incluses.";
+      "Profit brut estimé = ventes hors taxes moins coût des pièces des BT, plus intérêts réellement encaissés. La marge exclut les intérêts. Le profit après sous-traitance retire uniquement les dépenses saisies manuellement; il ne tient pas compte des salaires ni des autres frais généraux. Le capital des factures partielles est exclu; les intérêts sont comptés à leur date d’encaissement.";
   }
   chart.replaceChildren();
   chart.dataset.mode=mode;
@@ -16242,7 +16669,7 @@ function renderMonthlyRevenueChart(){
     return {key,records,
       sales:records.every(x=>finite(x.sales))?records.reduce((v,x)=>v+x.sales,0):null,
       cost:records.every(x=>finite(x.cost))?records.reduce((v,x)=>v+x.cost,0):null,
-      profit:records.every(x=>finite(x.profit))?records.reduce((v,x)=>v+x.profit,0):null};
+      profit:interestKnown&&records.every(x=>finite(x.profit))?records.reduce((v,x)=>v+x.profit,0)+interestEntries.filter(e=>mode==="all"?e.date.startsWith(key):e.date.slice(0,7)===key).reduce((v,e)=>v+e.amountCents,0)/100:null};
   });
   const max=Math.max(1,...groups.flatMap(g=>[g.sales,g.cost,g.profit].filter(finite).map(n=>Math.max(0,n))));
   // Le mode Année répartit la largeur sur 12 mois même si un seul est actif.
@@ -16278,7 +16705,7 @@ function renderMonthlyRevenueChart(){
   // Laisser les contrôles se réutiliser : aucun listener supplémentaire par rendu.
   periodSelect.onchange=()=>{
     if(periodSelect.value==="month"){
-      const monthsWithPayments=paid.filter(x=>x.date.startsWith(yearSelect.value))
+      const monthsWithPayments=[...paid,...supplierBills].filter(x=>x.date.startsWith(yearSelect.value))
         .map(x=>x.date.slice(5,7)).sort();
       if(monthsWithPayments.length)monthSelect.value=monthsWithPayments[monthsWithPayments.length-1];
     }
@@ -16388,15 +16815,18 @@ if (clientObj && Array.isArray(clientObj.vehicles)){
   inv.locked = true;
 
   // Calcul Balance paiement partiel
-  const balance = Math.max(0, (inv.total || 0) - (inv.paidAmount || 0));
+  const balance = jlInvoiceDisplayBalance(inv);
+  const interestPreview=jlInvoiceBalanceSummary(inv);
+  const interestLive=window.JL_INTEREST_PAYMENT_READY===true;
+  const interestReceived=interestPreview?.eligible?interestPreview.interestPaidCents/100:0;
 
   let paymentsHtml = "";
-(inv.payments || []).forEach((p,i)=>{
+[...(inv.payments||[]).map(p=>({...p,interestReceipt:false})),...(interestPreview?.eligible?(inv.interestPayments||[]).map(p=>({...p,interestReceipt:true})):[])].sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach((p,i)=>{
   paymentsHtml += `
     <tr>
       <td>${i+1}</td>
       <td>${escapeHTML(String(p.date||'').slice(0,10))}</td>
-      <td>${invoicePaymentMethodLabel(p.method)}</td>
+      <td>${invoicePaymentMethodLabel(p.method)}${p.interestReceipt?" · Intérêts":""}</td>
       <td style="text-align:right;">${money(p.amount)} $</td>
     </tr>
   `;
@@ -16601,8 +17031,11 @@ content.innerHTML = `
 </div>
 
 
+  ${interestPreview?.eligible ? `<div id="jlInvoiceInterestSummary" class="${interestLive?"":"no-print"}" style="margin-top:12px;padding:10px;border:1px solid var(--border);border-radius:6px;text-align:right;"><div class="muted">${interestLive?"Intérêts de retard":"Simulation des intérêts — non facturés"}</div><div>Capital restant : <b data-interest-value="principal">${money(interestPreview.principalRemainingCents/100)} $</b></div><div>Intérêts cumulés (<span data-interest-days>${interestPreview.daysLate}</span> jours) : <b data-interest-value="accrued">${money(interestPreview.interestCents/100)} $</b></div><div>Intérêts encaissés : <b data-interest-value="received">${money(interestReceived)} $</b></div><div>Intérêts restants : <b data-interest-value="remaining">${money(interestPreview.interestRemainingCents/100)} $</b></div><div>Solde ${interestLive?"":"estimé "}avec intérêts : <b data-interest-value="due">${money(interestPreview.dueCents/100)} $</b></div>${interestLive?"":'<div class="muted">Encaissement avec intérêts non activé.</div>'}</div>` : jlInvoiceHasInterest(inv)?'<div class="no-print muted">Solde des intérêts à vérifier.</div>':""}
+  ${interestLive&&jlInvoiceHasInterest(inv)&&!isLocked&&interestPreview?.eligible&&!(inv.interestPayments||[]).length ? '<div class="no-print" style="text-align:right;margin-top:8px"><button class="ghost" id="jlWaiveInterestButton">Annuler les intérêts</button></div>' : ""}
+  ${inv.interestTerms?.waived===true ? `<div class="muted" style="text-align:right;margin-top:8px">Intérêts annulés le ${escapeHTML(String(inv.interestTerms.waivedDate||"").slice(0,10))}.</div>` : ""}
   <!-- PAIEMENTS -->
-  ${(inv.payments && inv.payments.length) ? `
+  ${paymentsHtml ? `
     <h3 style="margin-top:25px;">Historique des paiements</h3>
 
     <table class="table">
@@ -16624,8 +17057,8 @@ content.innerHTML = `
       text-align:right;
       font-size:1.1em;
     ">
-      <div>Total payé : <b>${money(inv.paidAmount)} $</b></div>
-      <div>Solde restant : <b>${money(balance)} $</b></div>
+      <div>Total payé : <b>${money(Number(inv.paidAmount||0)+interestReceived)} $</b></div>
+      <div>Solde restant : <b>${balance===null?"À vérifier":money(balance)+" $"}</b></div>
     </div>
   ` : ""}
 
@@ -16675,6 +17108,8 @@ content.innerHTML = `
 `;
 
   
+  const waiverButton=content.querySelector("#jlWaiveInterestButton");
+  if(waiverButton)waiverButton.addEventListener("click",()=>jlWaiveInvoiceInterest(inv.number));
   // S07-F07 : confirmation de sauvegarde des seuls changements taxes/escompte.
   // L'état Supabase reste confirmé uniquement par l'indicateur global.
   const s07InvoiceStatus=(message,color)=>{
@@ -16951,10 +17386,8 @@ function renderEditUI(){
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
       <h2 style="margin:0;">Facture #${inv.number}</h2>
       <button id="unlockInvoiceBtn"
-              class="ghost"
-              style="${locked ? '' : 'display:none;'}">
-        ✏️ Modifier
-      </button>
+              class="ghost jl-edit-icon" title="Modifier" aria-label="Modifier"
+              style="${locked ? '' : 'display:none;'}"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg></button>
     </div>
 
     <div class="muted" style="margin-top:6px;">
@@ -17550,7 +17983,8 @@ function updateJLBackupStatus(){
   el.textContent=!CLOUD_DATA_READY?"Non disponible"
     :CLOUD_SYNC_FAILED?"Erreur"
     :CLOUD_SYNC_IN_PROGRESS||CLOUD_SYNC_PENDING||CLOUD_SYNC_DIRTY||cloudSyncTimer!==null?"Synchronisation en cours"
-    :"Synchronisé (version "+String(CLOUD_DATA_VERSION)+")";
+    :"Synchronisé";
+  el.title=el.textContent==="Synchronisé"?"Version "+String(CLOUD_DATA_VERSION):"";
 }
 $("btnExportData")?.addEventListener("focus",updateJLBackupStatus);
 $("btnImportData")?.addEventListener("focus",updateJLBackupStatus);
@@ -17713,7 +18147,7 @@ function categoryHeader(cat, count) {
                 </div>
 
                 <div style="margin-top:8px; display:flex;gap:10px;">
-                    <button class="ghost" onclick="editNote(${n.id})">✏️ Modifier</button>
+                    <button class="ghost jl-edit-icon" title="Modifier" aria-label="Modifier" onclick="editNote(${n.id})"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg></button>
                     <button class="ghost" onclick="deleteNote(${n.id})">🗑️ Supprimer</button>
                 </div>
             </div>
@@ -17917,7 +18351,7 @@ function renderLinks() {
 
             <div class="qt-actions">
                 <button class="ghost" onclick="window.open('${l.url}','_blank')">🌐</button>
-                <button class="ghost" onclick="editLink(${l.id})">✏️</button>
+                <button class="ghost jl-edit-icon" title="Modifier" aria-label="Modifier" onclick="editLink(${l.id})"><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg></button>
                 <button class="ghost" onclick="deleteLink(${l.id})">🗑️</button>
                 <button class="ghost" onclick="toggleFav(${l.id})">${l.fav ? "⭐" : "☆"}</button>
             </div>
@@ -18015,6 +18449,9 @@ function initLinksModule() {
     $("settingQuoteValidityDays").value = Number.isInteger(Number(SETTINGS.quoteValidityDays))&&
       Number(SETTINGS.quoteValidityDays)>=1&&Number(SETTINGS.quoteValidityDays)<=365?SETTINGS.quoteValidityDays:15;
 
+  if($("jlInterestEnabled"))$("jlInterestEnabled").checked=SETTINGS.invoiceInterest?.enabled===true;
+  if($("jlInterestRate"))$("jlInterestRate").value=SETTINGS.invoiceInterest?.annualRate??0;
+  if($("jlInterestDays"))$("jlInterestDays").value=SETTINGS.invoiceInterest?.graceDays??30;
   updateGarageNameUI();
 }
 
@@ -18228,6 +18665,7 @@ function printInvoice(){
 
   // ❌ Supprimer bloc ESCOMPTE (UI)
   clone.querySelectorAll(".invoice-ui-discount").forEach(el => el.remove());
+  clone.querySelectorAll(".no-print").forEach(el => el.remove());
 
   // ❌ Supprimer toute UI interactive restante
   clone.querySelectorAll("input, select, textarea, button, label").forEach(el => el.remove());
@@ -18723,6 +19161,7 @@ function markInvoicePartial(number, method){
   loadInvoices();
   const inv = INVOICES.find(i => String(i.number) === String(number));
   if (!inv || inv.status === "paid" || inv.archived) return;
+  if(jlInvoiceInterestPayment(inv,method,true))return;
 
   const total = Number(inv.total);
   const previouslyPaid = Number(inv.paidAmount || 0);
@@ -19062,6 +19501,9 @@ if (window.garageSupabase) {
     <input type="hidden" id="vehEditClientId">
     <input type="hidden" id="vehEditId">
 
+    <label>NIV / VIN</label>
+    <input id="vehEditVin" placeholder="17 caractères — remplissage automatique" autocomplete="off" spellcheck="false">
+
     <label>Marque</label>
     <input id="vehEditMake">
 
@@ -19073,9 +19515,6 @@ if (window.garageSupabase) {
 
     <label>Plaque</label>
     <input id="vehEditPlate">
-
-    <label>VIN</label>
-    <input id="vehEditVin">
 
     <label>Kilométrage</label>
     <input id="vehEditKm" type="number">
@@ -19159,9 +19598,12 @@ if (window.garageSupabase) {
 <!-- S06-F03b opt-in TEST : aucun effet hors ?s06_timer_test=1 -->
 <script src="audit/s06-live-test.js" defer></script>
 <!-- S06-F06 : interface BT simplifiee, OFF sauf ?s06_wo_pilot=1 -->
-<script src="audit/s06-wo-pilot.js" defer></script>
+<script src="audit/s06-wo-pilot.js?v=84f510fe" defer></script>
 <!-- S06-F07: afficheur Supabase sous Menu pour le pilote seulement -->
-<script src="audit/s06-sidebar-persistent.js" defer></script>
+<script src="audit/s06-sidebar-persistent.js?v=e378a58c" defer></script>
+<script src="audit/invoice-interest-preview.js?v=641b7d3a" defer></script>
+<script src="audit/vin-decoder.js?v=9c1e17ac" defer></script>
+<script src="audit/supplier-bills.js?v=619c738b" defer></script>
 
 
 
@@ -20267,7 +20709,10 @@ if (window.garageSupabase) {
     const button=get("s08MarkApproved");
     button.disabled=true;
     try{
-      await saveQuoteWorkflowChanges({approvalConfirmedAt:new Date().toISOString()});
+      const now=new Date();
+      const terms=q.content?.interestTerms;
+      const agreed=terms?.enabled===true&&!!jlQuoteInterestNotice(q)&&confirm("Le client a-t-il explicitement accepté les conditions d’intérêts présentées sur cette soumission ? Annuler = approuver les travaux sans intérêts.");
+      await saveQuoteWorkflowChanges({approvalConfirmedAt:now.toISOString(),...(terms?.enabled?{interestTerms:{...terms,accepted:!!agreed,acceptedDate:agreed?now.toLocaleDateString("fr-CA"):null}}:{})});
     }catch(error){
       console.error("[Planning TEST] Approbation",error);
       get("s08StatusResult").textContent="⚠ Approbation non confirmée : "+
@@ -20447,10 +20892,23 @@ if (window.garageSupabase) {
     }
     linkPanel.scrollIntoView({behavior:"smooth",block:"start"});
   });
+  function jlQuoteInterestDraft(){
+    const cfg=SETTINGS.invoiceInterest;
+    const annualRate=Number(cfg?.annualRate),graceDays=Number(cfg?.graceDays);
+    return cfg?.enabled===true&&Number.isFinite(annualRate)&&annualRate>0&&annualRate<=100&&Number.isInteger(graceDays)&&graceDays>=0&&graceDays<=365
+      ?{enabled:true,annualRate,graceDays,accepted:false}:null;
+  }
+  function jlQuoteInterestNotice(q){
+    const terms=q?.content?.interestTerms;
+    if(!terms?.enabled)return "";
+    const rate=Number(terms.annualRate),days=Number(terms.graceDays);
+    if(!Number.isFinite(rate)||rate<=0||rate>100||!Number.isInteger(days)||days<0||days>365)return "";
+    return " Conditions proposées : intérêts simples de "+rate.toLocaleString("fr-CA")+" % par année sur le capital impayé après "+days+" jours suivant la date de facture. Application soumise à l’accord préalable du client.";
+  }
   function viewQuote(q,trigger){
     if(!q||!viewer)return;
     const validityNotice=get("s08QuoteValidityNotice");
-    if(validityNotice)validityNotice.textContent="Taxes applicables en sus. Soumission valide pendant "+quoteValidityDays()+" jours.";
+    if(validityNotice)validityNotice.textContent="Taxes applicables en sus. Soumission valide pendant "+quoteValidityDays()+" jours."+jlQuoteInterestNotice(q);
     selectedQuote=q;
     get("s08PreflightResult").hidden=true;
     linkPanel.hidden=true;
@@ -20845,6 +21303,7 @@ if (window.garageSupabase) {
     const content={...(editingQuote?.content||{}),clientName,vehicleLabel,
       clientPhone:get("s08ClientPhone").value.trim(),clientEmail:get("s08ClientEmail").value.trim(),
       description:get("s08QuoteDescription").value.trim(),lines:lines.map(l=>({...l})),totalCents};
+    if(!editingQuote)content.interestTerms=jlQuoteInterestDraft();
     // S08-F11 : le client ET son véhicule ont déjà été choisis dans l'éditeur.
     // Conserver leurs IDs dans la soumission pour ne jamais les redemander.
     const chosenClient=editingQuote?null:clientsForQuote().find(c=>String(c.id)===selectedFastClientId);
@@ -20947,6 +21406,7 @@ function jlHistoryRenderQuotes(){
   count.textContent=jlHistoryQuotesLoaded
     ?rows.length+" soumission"+(rows.length===1?"":"s")+" archivée"+(rows.length===1?"":"s")
     :"Historique non vérifié — connexion requise.";
+  const visible=jlHistoryVisible("quote",rows,jlHistoryRenderQuotes);
   if(!rows.length){
     const tr=document.createElement("tr"),td=document.createElement("td");
     td.colSpan=6;td.className="muted";
@@ -20954,7 +21414,7 @@ function jlHistoryRenderQuotes(){
     tr.append(td);table.append(tr);return;
   }
   const statuses={draft:"Brouillon",sent:"Envoyée",converted:"Convertie",declined:"Refusée",expired:"Expirée"};
-  for(const q of rows){
+  for(const q of visible){
     const d=q.content||{},tr=document.createElement("tr");
     const label=q.status==="converted"&&jlQuoteArchived(q)?"Terminée — payée":q.status==="sent"&&d.approvalConfirmedAt?"Approuvée":(statuses[q.status]||q.status);
     const total=Number(d.totalCents);
@@ -21089,6 +21549,7 @@ function jlSupplierCloseForm(){
   const input=document.getElementById("jlSupplierName");
   if(input)input.value="";
 }
+function jlSupplierWebsite(value){const raw=String(value||"").trim();if(!raw)return "";try{const url=new URL(/^[a-z][a-z0-9+.-]*:/i.test(raw)?raw:"https://"+raw);return ["https:","http:"].includes(url.protocol)&&url.hostname.includes(".")&&!url.username&&!url.password?url.href:"";}catch(_){return "";}}
 function jlSupplierRender(){
   const list=document.getElementById("jlSupplierList");
   const choices=document.getElementById("jlSupplierChoices");
@@ -21103,7 +21564,7 @@ function jlSupplierRender(){
   const filter=String(document.getElementById("jlSupplierSearch")?.value||"").trim().toLocaleLowerCase("fr-CA");
   const visible=names.filter(name=>{
     const info=SETTINGS?.supplierDetails?.[name]||{};
-    return [name,info.phone,info.email,info.notes].some(value=>
+    return [name,info.phone,info.email,info.website,info.notes].some(value=>
       String(value||"").toLocaleLowerCase("fr-CA").includes(filter));
   });
   const count=document.getElementById("jlSupplierResultCount");
@@ -21112,16 +21573,17 @@ function jlSupplierRender(){
     const info=SETTINGS?.supplierDetails?.[name]||{};
     const row=document.createElement("tr");
     row.className="jl-supplier-row";
-    for(const value of [name,info.phone||"—",info.email||"—",info.notes||"—"]){
+    for(const [column,value] of [name,info.phone||"—",info.email||"—",info.website||"—",info.notes||"—"].entries()){
       const cell=document.createElement("td");
       cell.textContent=value;
-      if(value===name)cell.className="jl-supplier-name";
+      if(column===0){cell.className="jl-supplier-name";const link=document.createElement("button");link.type="button";link.className="jl-supplier-profile-link";link.textContent=name;link.onclick=()=>window.jlOpenSupplierProfile?.(name);cell.replaceChildren(link);}
+      if(column===3&&value!=="—"){const url=jlSupplierWebsite(value);if(url){const link=document.createElement("a");link.href=url;link.target="_blank";link.rel="noopener noreferrer";link.className="jl-supplier-website";link.textContent=url.replace(/^https?:\/\//i,"").replace(/\/$/,"");cell.replaceChildren(link);}}
       row.append(cell);
     }
     const actions=document.createElement("td");
     actions.className="jl-supplier-actions";
     const edit=document.createElement("button");
-    edit.type="button";edit.className="ghost";edit.textContent="Modifier";
+    edit.type="button";edit.className="ghost jl-edit-icon";edit.title="Modifier le fournisseur";edit.setAttribute("aria-label",edit.title);edit.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 3 5 5-12 12-6 1 1-6L16 3Z"/><path d="m13 6 5 5"/></svg>';
     edit.addEventListener("click",()=>{
       if(jlSupplierEditing===name){jlSupplierEditing=null;jlSupplierRender();return;}
       jlSupplierEditing=name;
@@ -21130,7 +21592,7 @@ function jlSupplierRender(){
       editor?.querySelector("input")?.focus();
     });
     const remove=document.createElement("button");
-    remove.type="button";remove.className="ghost jl-supplier-remove";remove.textContent="Retirer";
+    remove.type="button";remove.className="ghost jl-supplier-remove";remove.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M5 6l1 14h12l1-14M10 10v6m4-6v6"/></svg>';remove.setAttribute("aria-label","Retirer le fournisseur");
     remove.title="Retirer de la liste (sans modifier les anciens documents)";
     remove.addEventListener("click",()=>{
       if(!confirm("Retirer « "+name+" » de la liste des fournisseurs ? Les documents existants garderont leur fournisseur."))return;
@@ -21139,10 +21601,10 @@ function jlSupplierRender(){
     actions.append(edit,remove);row.append(actions);list.append(row);
     if(jlSupplierEditing===name){
       const detailRow=document.createElement("tr");detailRow.className="jl-supplier-editor-row";
-      const cell=document.createElement("td");cell.colSpan=5;
+      const cell=document.createElement("td");cell.colSpan=6;
       const panel=document.createElement("div");
       panel.id="jlSupplierEditFields";panel.className="jl-supplier-fields";
-      const fields=[["phone","Téléphone",40],["email","Courriel",120],["notes","Notes / commande",250]];
+      const fields=[["phone","Téléphone",40],["email","Courriel",120],["website","Site web",250],["notes","Notes / commande",250]];
       for(const [key,label,max] of fields){
         const input=document.createElement("input");input.type="text";input.maxLength=max;
         input.value=String(info[key]||"").slice(0,max);input.placeholder=label;
@@ -21159,6 +21621,7 @@ function jlSupplierRender(){
         const details={...(oldDetails||{})};
         details[name]=Object.fromEntries([...panel.querySelectorAll("[data-supplier-field]")]
           .map(x=>[x.dataset.supplierField,x.value.trim()]));
+        if(details[name].website){const url=jlSupplierWebsite(details[name].website);if(!url){if(status)status.textContent="Adresse de site web invalide.";return;}details[name].website=url;}
         SETTINGS.supplierDetails=details;
         try{
           localStorage.setItem(STORAGE.settings,JSON.stringify(SETTINGS));
@@ -21176,7 +21639,7 @@ function jlSupplierRender(){
   }
   if(!visible.length){
     const tr=document.createElement("tr"),cell=document.createElement("td");
-    cell.colSpan=5;cell.className="muted";
+    cell.colSpan=6;cell.className="muted";
     cell.textContent=filter?"Aucun fournisseur ne correspond à la recherche.":"Aucun fournisseur enregistré.";
     tr.append(cell);list.append(tr);
   }
