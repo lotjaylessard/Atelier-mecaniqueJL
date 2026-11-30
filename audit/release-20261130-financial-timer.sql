@@ -117,8 +117,7 @@ BEGIN
  IF NOT FOUND THEN RAISE EXCEPTION 'Conflit de version' USING ERRCODE='40001'; END IF;
  RETURN v_rec;
 END;
-$function$
-
+$function$;
 
 -- jl_interest_server_calculation
 -- Candidate only; do not activate payment UI until integration tests pass.
