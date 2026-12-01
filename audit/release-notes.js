@@ -2,6 +2,7 @@
 (function(){
 "use strict";
 const releases=[
+{version:"1.10.1",date:"2026-12-01",title:"Catalogue et impression des soumissions",items:["Présentation uniformisée des pièces, services et forfaits.","Retrait de la planification interne des soumissions imprimées et PDF, sans modification de la planification dans le logiciel."]},
 {version:"1.10.0",date:"2026-12-01",title:"Catalogue, forfaits et consommables",items:["Catalogue regroupant pièces, services et forfaits indépendants, avec catégories et ajout rapide aux bons de travail et soumissions.","Travaux à prévoir accessibles directement dans les BT, avec calendrier simplifié et présentation compacte.","Frais fixes de consommables configurables par garage et ajoutés automatiquement aux nouveaux documents, sans doublon lors de la conversion."]},
 {version:"1.9.0",date:"2026-11-30",title:"Travaux à prévoir",items:["Carnet de recommandations par véhicule, priorités, date ou mois cible et kilométrage facultatifs.","Indicateurs et filtre dans les véhicules, accès depuis les clients et les bons de travail.","Sélection des travaux lors de la création du BT et historique des suivis réalisés ou annulés."]},
 {version:"1.8.4",date:"2026-11-30",title:"Synchronisation et sauvegardes",items:["Attente du retour de la connexion avant l’envoi des modifications locales, avec maintien des protections de version.","Clarification du contenu des sauvegardes JSON et de leur vérification sans restauration automatique."]},
