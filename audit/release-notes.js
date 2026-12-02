@@ -2,6 +2,7 @@
 (function(){
 "use strict";
 const releases=[
+{version:"1.11.0",date:"2026-12-02",title:"Planification des bons de travail",items:["Planifier, déplacer ou annuler un rendez-vous directement depuis un bon de travail.","Affichage dans Horaire et Dashboard, calendrier de date et avertissement de chevauchement.","Rendez-vous unique partagé avec la soumission liée."]},
 {version:"1.10.2",date:"2026-12-02",title:"Correction des forfaits personnalisés",items:["Modification du coûtant des pièces et services dans les forfaits.","Quantité ou heures à zéro autorisées dans le catalogue, sans ajout de lignes à zéro aux documents.","Le coûtant des services demeure propre au catalogue; avertissement avant transfert."]},
 {version:"1.10.1",date:"2026-12-01",title:"Catalogue et impression des soumissions",items:["Présentation uniformisée des pièces, services et forfaits.","Retrait de la planification interne des soumissions imprimées et PDF, sans modification de la planification dans le logiciel."]},
 {version:"1.10.0",date:"2026-12-01",title:"Catalogue, forfaits et consommables",items:["Catalogue regroupant pièces, services et forfaits indépendants, avec catégories et ajout rapide aux bons de travail et soumissions.","Travaux à prévoir accessibles directement dans les BT, avec calendrier simplifié et présentation compacte.","Frais fixes de consommables configurables par garage et ajoutés automatiquement aux nouveaux documents, sans doublon lors de la conversion."]},

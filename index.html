@@ -2064,6 +2064,9 @@ body.jl-hide-part-number-preview .jl-invoice-preview-table td:nth-child(3){displ
 .jl-appointment-inputs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0}
 .jl-appointment-inputs label{display:flex;flex-direction:column;gap:5px}
 .jl-appointment-inputs input{width:100%;min-width:0;box-sizing:border-box}
+.jl-appointment-date-picker{display:flex;align-items:stretch;gap:5px;min-width:0}
+.jl-appointment-date-picker input{flex:1;min-width:0}
+.jl-appointment-date-picker button{flex:0 0 auto;width:auto;margin:0;padding:0 9px;line-height:1;font-size:15px}
 .jl-appointment-actions,.jl-appointment-row-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
 .jl-appointment-row-actions{margin-top:7px}
 #jlAppointmentConflict:not([hidden]){border:1px solid #d97706;background:rgba(217,119,6,.12);color:var(--text,#fff);padding:9px;border-radius:6px;font-weight:600;margin:8px 0}
@@ -2171,8 +2174,8 @@ window.jlShowSuccess=function(message){
 };
 })();
 </script>
-<link rel="stylesheet" href="audit/release-notes.css?v=1.10.2">
-<script src="audit/release-notes.js?v=1.10.2" defer></script>
+<link rel="stylesheet" href="audit/release-notes.css?v=1.11.0">
+<script src="audit/release-notes.js?v=1.11.0" defer></script>
 <link rel="stylesheet" href="audit/personal-appearance.css?v=1">
 <script src="audit/personal-appearance.js?v=1" defer></script>
 <style id="jlMobileLayout">
@@ -10302,20 +10305,7 @@ function openWorkOrderDetail(wo){
 
   detail.appendChild(backBar);
 
-  // Date importée depuis la soumission lors de la conversion atomique TEST.
-  // Lecture seule ici : la soumission demeure la source du rendez-vous.
-  const scheduled=wo.scheduledAppointment;
-  if(scheduled&&/^\\d{4}-\\d{2}-\\d{2}$/.test(String(scheduled.date||""))&&
-     /^\\d{2}:\\d{2}$/.test(String(scheduled.time||""))){
-    const appointmentInfo=document.createElement("div");
-    appointmentInfo.className="card";
-    appointmentInfo.style.padding="10px 14px";
-    appointmentInfo.style.marginBottom="12px";
-    appointmentInfo.textContent="📅 Rendez-vous prévu : "+scheduled.date+" à "+
-      scheduled.time+" (durée estimée : "+String(scheduled.durationMinutes||60)+
-      " min) · Soumission "+String(wo.sourceQuoteNumber||"");
-    detail.appendChild(appointmentInfo);
-  }
+  const appointmentInfo=document.createElement("div");appointmentInfo.id="jlWoAppointmentInfo";appointmentInfo.className="card";appointmentInfo.style.cssText="padding:10px 14px;margin-bottom:12px";appointmentInfo.textContent="📅 Planification du BT";detail.appendChild(appointmentInfo);queueMicrotask(()=>{if(String($("woEditId")?.value)===String(wo.id))void jlWoAppointmentMount(wo);});
 
   // TEST #16A : lecture seule à l'ouverture. Ne pas modifier le BT.
   // Le kilométrage de repli sert uniquement à afficher le champ.
@@ -10809,6 +10799,7 @@ const statusLabel =
   </button>
 
   <input type="hidden" id="woEditId" value="${wo.id}">
+  <div id="jlWoAppointmentInfo" class="card" style="padding:10px 14px;margin-bottom:12px">📅 Planification du BT</div>
 
 
   <!-- EN-TÊTE S04-F03 : compact, donnees existantes -->
@@ -11006,6 +10997,7 @@ const statusLabel =
 `;
 
 
+    void jlWoAppointmentMount(wo);
     // Navigation BT → SO / Facture, sans changer la fiche BT existante.
     const relatedDocs=detail.querySelector("#jlWoDocumentLinks");
     if(relatedDocs){
@@ -14985,14 +14977,29 @@ function jlScheduleMonthStart(){
   return first;
 }
 function jlScheduleISO(date){return jlCalendarISO(date);}
+function jlWoAppointmentRow(wo){return {id:'wo:'+String(wo.id),woId:String(wo.id),quote_number:'BT '+String(wo.number),status:'converted',content:{approvalConfirmedAt:true,appointment:wo.scheduledAppointment||null,clientName:wo.clientName,vehicleLabel:wo.vehicleLabel,description:wo.description}};}
+function jlStandaloneBookings(){return WORKORDERS.filter(w=>!w.sourceQuoteId&&!w.sourceQuoteNumber&&w.scheduledAppointment?.date&&!isWorkOrderArchivedInHistory(w)).map(jlWoAppointmentRow);}
+function jlAppointmentTarget(q){const wo=jlQuoteLinkedWorkOrder(q);if(wo)openWorkOrderFromDashboard(wo.id);else jlDashboardOpenQuote(q.id);}
+async function jlWoAppointmentMount(wo){
+ const host=document.getElementById('jlWoAppointmentInfo');if(!host)return;const garage=ACTIVE_GARAGE_ID;let q=jlWoAppointmentRow(wo);
+ if(wo.__fromInvoice){host.hidden=true;return;}
+ host.style.cssText='padding:10px 14px;margin-bottom:12px;display:flex;align-items:center;gap:12px;flex-wrap:wrap';
+ const label=document.createElement('span'),button=document.createElement('button');button.type='button';button.className='ghost';button.style.cssText='width:auto;margin:0';button.textContent='📅 Planifier le BT';
+ const editable= !wo.__fromHistory&&!['termine','billed'].includes(wo.status);
+ host.replaceChildren(label);if(editable)host.append(button);
+ const draw=()=>{const ap=q.content?.appointment;label.textContent=ap?.date?'📅 '+ap.date+' à '+ap.time+' · '+(ap.durationMinutes||60)+' min':'Aucun rendez-vous planifié';button.textContent=ap?.date?'📅 Modifier / annuler':'📅 Planifier le BT';};draw();
+ let ready=!(wo.sourceQuoteId||wo.sourceQuoteNumber);button.onclick=()=>{if(!ready){alert('Le rendez-vous de la soumission liée doit être chargé avant de le modifier.');return;}if(!jlFutureContext()){alert('La synchronisation du garage doit être disponible pour planifier le BT.');return;}jlAppointmentOpen(q,true);};
+ if(!ready){label.textContent='Chargement du rendez-vous lié…';try{const query=window.garageSupabase.from('garage_quotes').select('id,quote_number,status,content,converted_bt_id').eq('garage_id',garage);const {data,error}=await (wo.sourceQuoteId?query.eq('id',wo.sourceQuoteId):query.eq('quote_number',wo.sourceQuoteNumber)).maybeSingle();if(error||!data)throw Error('Soumission liée indisponible');if(!host.isConnected||garage!==ACTIVE_GARAGE_ID)return;q=data;ready=true;draw();}catch(err){label.textContent='Rendez-vous : '+err.message;}}
+}
 function jlQuoteLinkedWorkOrder(q){
+  if(q?.woId)return WORKORDERS.find(w=>String(w.id)===String(q.woId))||null;
   if(!q||q.status!=="converted"||!Array.isArray(WORKORDERS))return null;
   return WORKORDERS.find(w=>String(w.sourceQuoteId||"")===String(q.id)||String(w.sourceQuoteNumber||"")===String(q.quote_number)|| (q.converted_bt_id&&[w.id,w.number].some(v=>String(v)===String(q.converted_bt_id))))||null;
 }
 function jlQuoteCompleted(q){const wo=jlQuoteLinkedWorkOrder(q);return !!wo&&(["termine","billed"].includes(wo.status)||INVOICES.some(i=>String(i.workOrderNumber)===String(wo.number)&&i.status==="paid"));}
 function jlQuoteArchived(q){const wo=jlQuoteLinkedWorkOrder(q);return ["declined","expired"].includes(q.status)||!!wo&&INVOICES.some(i=>String(i.workOrderNumber)===String(wo.number)&&i.status==="paid");}
 function jlScheduleJobsFor(date){
-  return jlScheduleQuotes.filter(q=>q.content?.appointment?.date===date)
+  return [...jlScheduleQuotes,...jlStandaloneBookings()].filter(q=>q.content?.appointment?.date===date)
     .sort((a,b)=>String(a.content.appointment.time||"").localeCompare(String(b.content.appointment.time||"")));
 }
 function jlScheduleEventsFor(date){
@@ -15335,7 +15342,7 @@ function jlScheduleDragBind(el,q){
   });
   el.addEventListener("dragend",jlScheduleDragClear);
 }
-function jlScheduleDropBind(cell,date,quotes=()=>jlScheduleQuotes){
+function jlScheduleDropBind(cell,date,quotes=()=>[...jlScheduleQuotes,...jlStandaloneBookings()]){
   const allowed=()=>jlScheduleDrag&&jlScheduleDrag.date!==date&&jlScheduleDrag.garage===ACTIVE_GARAGE_ID&&!jlAppointmentBusy&&CLOUD_DATA_READY;
   cell.addEventListener("dragover",e=>{
     if(!allowed()||!e.dataTransfer)return;
@@ -15388,13 +15395,13 @@ async function jlAppointmentReadBookings(db,garage){
  for(let offset=0;;offset+=500){
   const {data,error}=await db.from("garage_quotes").select("id,quote_number,status,content,converted_bt_id").eq("garage_id",garage).in("status",["sent","converted","draft"]).order("id",{ascending:true}).range(offset,offset+499);
   if(error||!Array.isArray(data))throw Error("Impossible de vérifier les chevauchements. Réessaie.");
-  rows.push(...data);if(data.length<500)return rows;
+  rows.push(...data);if(data.length<500)return [...rows,...jlStandaloneBookings()];
  }
 }
 let jlAppointmentConflictToken=0;
 async function jlAppointmentCheckConflicts(box){
  const token=++jlAppointmentConflictToken,garage=ACTIVE_GARAGE_ID,id=box.dataset.quoteId;
- const local=new Map([...jlScheduleQuotes,...jlCalendarQuotes].map(q=>[String(q.id),q]));
+ const local=new Map([...jlScheduleQuotes,...jlCalendarQuotes,...jlStandaloneBookings()].map(q=>[String(q.id),q]));
  jlAppointmentShowConflicts(box,[...local.values()]);
  try{
   if(!garage||!CLOUD_DATA_READY)return;
@@ -15417,7 +15424,7 @@ function jlAppointmentDialog(){
  panel.innerHTML=`<div class="jl-appointment-head"><h3 id="jlAppointmentTitle">Modifier le rendez-vous</h3><button type="button" class="ghost" id="jlAppointmentClose">Fermer</button></div>
  <p id="jlAppointmentQuote" class="muted"></p>
  <div class="jl-appointment-inputs">
-  <label>Date<input id="jlAppointmentDate" type="date"></label>
+  <label for="jlAppointmentDate">Date<div class="jl-appointment-date-picker"><input id="jlAppointmentDate" type="date" aria-label="Date du rendez-vous, ouvrir le calendrier"><button type="button" class="ghost" id="jlAppointmentDatePicker" aria-label="Ouvrir le calendrier" title="Ouvrir le calendrier">📅</button></div></label>
   <label>Heure<input id="jlAppointmentTime" type="time" step="900"></label>
   <label>Durée (minutes)<input id="jlAppointmentDuration" type="number" min="15" max="1440" step="15"></label>
  </div>
@@ -15433,29 +15440,35 @@ function jlAppointmentDialog(){
  box.querySelector("#jlAppointmentClose").addEventListener("click",close);
  box.addEventListener("click",e=>{if(e.target===box)close();});
  box.querySelector("#jlAppointmentViewQuote").addEventListener("click",()=>{
-  if(jlAppointmentBusy)return;const id=box.dataset.quoteId;close();if(id)jlDashboardOpenQuote(id);
+  if(jlAppointmentBusy)return;const id=box.dataset.quoteId;close();if(id){if(id.startsWith('wo:'))openWorkOrderFromDashboard(id.slice(3));else jlDashboardOpenQuote(id);}
  });
+ const dateInput=box.querySelector("#jlAppointmentDate");
+ const openDatePicker=()=>{if(typeof dateInput.showPicker==="function"){try{dateInput.showPicker();return;}catch(_error){/* Native fallback */}}dateInput.focus();};
+ dateInput.addEventListener("click",openDatePicker);
+ box.querySelector("#jlAppointmentDatePicker").addEventListener("click",event=>{event.preventDefault();openDatePicker();});
  for(const id of ["jlAppointmentDate","jlAppointmentTime","jlAppointmentDuration"]){box.querySelector("#"+id).addEventListener("change",()=>void jlAppointmentCheckConflicts(box));}
  box.querySelector("#jlAppointmentSave").addEventListener("click",()=>void jlAppointmentPersist(false));
  box.querySelector("#jlAppointmentCancel").addEventListener("click",()=>void jlAppointmentPersist(true));
  return box;
 }
-function jlAppointmentOpen(q){
- if(!q?.id||!q.content?.approvalConfirmedAt||!q.content?.appointment?.date)return;
- const box=jlAppointmentDialog(),a=q.content.appointment;
- box.dataset.quoteId=String(q.id);box.dataset.appointmentSnapshot=JSON.stringify(a);box.hidden=false;
+function jlAppointmentOpen(q,allowNew=false){
+ if(!q?.id||!q.content?.approvalConfirmedAt||(!allowNew&&!q.content?.appointment?.date)||jlQuoteCompleted(q))return;
+ const box=jlAppointmentDialog(),a=q.content.appointment||{};
+ box.dataset.garage=String(ACTIVE_GARAGE_ID);box.dataset.allowNew=allowNew?'yes':'no';
+ box.querySelector('#jlAppointmentTitle').textContent=a.date?'Modifier le rendez-vous':'Planifier le rendez-vous';box.querySelector('#jlAppointmentCancel').hidden=!a.date;box.querySelector('#jlAppointmentViewQuote').textContent=q.woId?'Voir le bon de travail':'Voir la soumission';
+ box.dataset.quoteId=String(q.id);box.dataset.appointmentSnapshot=JSON.stringify(q.content.appointment||null);box.hidden=false;
  box.querySelector("#jlAppointmentQuote").textContent=String(q.quote_number||"Soumission")+" · "+String(q.content.clientName||"Client")+
  (q.status==="converted"?" · BT déjà créé (non modifié par cette action)":"");
  box.querySelector("#jlAppointmentDate").value=a.date||"";
  box.querySelector("#jlAppointmentTime").value=a.time||"";
  box.querySelector("#jlAppointmentDuration").value=String(a.durationMinutes||60);
- box.querySelector("#jlAppointmentMessage").textContent="Le rendez-vous peut être modifié ou annulé sans supprimer la soumission.";
+ box.querySelector("#jlAppointmentMessage").textContent="Le rendez-vous peut être modifié ou annulé sans supprimer le document.";
  void jlAppointmentCheckConflicts(box);
  box.querySelector("#jlAppointmentDate").focus();
 }
 async function jlAppointmentPersist(cancel){
  const box=document.getElementById("jlAppointmentDialog"),id=box?.dataset.quoteId;
- if(!id||jlAppointmentBusy||!CLOUD_DATA_READY||!ACTIVE_GARAGE_ID)return;
+ if(!id||jlAppointmentBusy||!jlFutureContext()||box.dataset.garage!==String(ACTIVE_GARAGE_ID))return;
  const msg=box.querySelector("#jlAppointmentMessage");
  const date=box.querySelector("#jlAppointmentDate").value;
  const time=box.querySelector("#jlAppointmentTime").value;
@@ -15465,26 +15478,34 @@ async function jlAppointmentPersist(cancel){
    !Number.isInteger(duration)||duration<15||duration>1440)){
    msg.textContent="Indique une date, une heure et une durée de 15 à 1440 minutes.";return;
  }
- if(cancel&&!confirm("Annuler ce rendez-vous et remettre la soumission à planifier ? La soumission et tout BT existant restent conservés."))return;
+ if(cancel&&!confirm("Annuler ce rendez-vous ? Le bon de travail et la soumission restent conservés."))return;
  jlAppointmentBusy=true;
  const buttons=[...box.querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);
  msg.textContent="Enregistrement en cours…";
  try{
   const db=window.garageSupabase;
   const {data:auth,error:authError}=await db.auth.getUser();
-  if(authError||!auth?.user?.id)throw Error("Compte non vérifié");
+  if(authError||!auth?.user?.id||box.dataset.garage!==String(ACTIVE_GARAGE_ID))throw Error("Compte ou garage non vérifié");
+  if(id.startsWith("wo:")){
+   const garage=ACTIVE_GARAGE_ID;const wo=WORKORDERS.find(w=>String(w.id)===id.slice(3));
+   if(!wo||wo.status!=="en_cours"||wo.sourceQuoteId||wo.sourceQuoteNumber||JSON.stringify(wo.scheduledAppointment||null)!==box.dataset.appointmentSnapshot)throw Error("Le BT ou son rendez-vous a changé; réouvre-le.");
+   if(!cancel){const bookings=await jlAppointmentReadBookings(db,garage);if(garage!==ACTIVE_GARAGE_ID||!jlFutureContext())throw Error("Garage modifié");const conflicts=jlAppointmentShowConflicts(box,bookings);if(conflicts.length&&!confirm("Ce rendez-vous chevauche "+conflicts.length+" autre(s) rendez-vous. Enregistrer quand même ?")){msg.textContent="Rendez-vous non enregistré.";return;}}
+   if(garage!==ACTIVE_GARAGE_ID||!jlFutureContext()||!WORKORDERS.includes(wo)||wo.status!=="en_cours"||JSON.stringify(wo.scheduledAppointment||null)!==box.dataset.appointmentSnapshot)throw Error("Le BT a changé; réouvre-le.");
+   wo.scheduledAppointment=cancel?null:{date,time,durationMinutes:duration};saveWorkOrders();
+   box.hidden=true;box.dataset.quoteId="";jlScheduleRender();jlCalendarRender();jlDayAgendaRender();if(String($("woEditId")?.value)===String(wo.id))void jlWoAppointmentMount(wo);return;
+  }
   const {data:quote,error:readError}=await db.from("garage_quotes")
    .select("id,garage_id,user_id,status,version,content,quote_number")
    .eq("id",id).eq("garage_id",ACTIVE_GARAGE_ID).maybeSingle();
   if(readError||!quote)throw Error("Soumission introuvable ou inaccessible");
   if(!["sent","converted","draft"].includes(quote.status)||!quote.content?.approvalConfirmedAt)
    throw Error("Cette soumission n'est plus admissible à une modification de rendez-vous");
-  if(!quote.content?.appointment?.date)throw Error("Ce rendez-vous a déjà été retiré; actualise Horaire.");
+  if(!quote.content?.appointment?.date&&box.dataset.allowNew!=="yes")throw Error("Ce rendez-vous a déjà été retiré; actualise Horaire.");
   if(jlQuoteCompleted(quote))throw Error("Ce travail est terminé; son rendez-vous ne peut plus être déplacé.");
-  if(JSON.stringify(quote.content.appointment)!==box.dataset.appointmentSnapshot)
+  if(JSON.stringify(quote.content.appointment||null)!==box.dataset.appointmentSnapshot)
     throw Error("Le rendez-vous a changé depuis son ouverture; ferme et actualise Horaire.");
   const next=cancel?null:{...quote.content.appointment,date,time,durationMinutes:duration};
-  if(!cancel&&JSON.stringify(next)===JSON.stringify(quote.content.appointment)){
+  if(!cancel&&JSON.stringify(next)===JSON.stringify(quote.content.appointment||null)){
    msg.textContent="Aucune modification à enregistrer.";return;
   }
   if(!cancel){
@@ -15494,6 +15515,7 @@ async function jlAppointmentPersist(cancel){
    const conflicts=jlAppointmentShowConflicts(box,bookings);
    if(conflicts.length&&!confirm("Ce rendez-vous chevauche "+conflicts.length+" autre(s) rendez-vous. Enregistrer quand même ?")){msg.textContent="Déplacement non enregistré. Ajuste la plage horaire.";return;}
   }
+  if(box.dataset.garage!==String(ACTIVE_GARAGE_ID)||!jlFutureContext())throw Error("Garage modifié");
   const {data:updated,error:saveError}=await db.from("garage_quotes")
    .update({content:{...quote.content,appointment:next},
      version:Number(quote.version)+1,updated_at:new Date().toISOString()})
@@ -15506,6 +15528,7 @@ async function jlAppointmentPersist(cancel){
   // Forcer le rafraîchissement des deux calendriers et des travaux à planifier.
   dashboardQuoteCheckAt=0;
   await Promise.all([jlScheduleLoad(),dashboardRefreshPendingQuotes()]);
+  const linked=jlQuoteLinkedWorkOrder(quote);if(linked&&String($("woEditId")?.value)===String(linked.id))void jlWoAppointmentMount(linked);
  }catch(err){msg.textContent="⚠ "+String(err?.message||err);}
  finally{jlAppointmentBusy=false;buttons.forEach(b=>b.disabled=false);}
 }
@@ -15537,7 +15560,7 @@ function jlScheduleDayRender(){
     const edit=document.createElement("button");edit.type="button";edit.className="ghost";
     edit.textContent="Modifier / annuler";edit.addEventListener("click",()=>jlAppointmentOpen(q));
     const quote=document.createElement("button");quote.type="button";quote.className="ghost";
-    quote.textContent="Soumission";quote.addEventListener("click",()=>jlDashboardOpenQuote(q.id));
+    quote.textContent=jlQuoteLinkedWorkOrder(q)?"Bon de travail":"Soumission";quote.addEventListener("click",()=>jlAppointmentTarget(q));
     if(jlQuoteCompleted(q)){link.disabled=true;actions.append(quote);entry.style.opacity=".7";}else actions.append(edit,quote);entry.append(link,actions);jobs.append(entry);
   }
   if(!jobs.childElementCount)jlScheduleText(jobs,jlScheduleLoaded?
@@ -16481,7 +16504,7 @@ function jlDayAgendaRender(){
       {weekday:"long",day:"numeric",month:"long",year:"numeric"});
   const appointments=document.getElementById("jlDayAgendaAppointments");
   appointments.replaceChildren();
-  const quotes=(jlScheduleVisibility.work?jlCalendarQuotes:[]).filter(q=>q.content?.appointment?.date===date)
+  const quotes=(jlScheduleVisibility.work?[...jlCalendarQuotes,...jlStandaloneBookings()]:[]).filter(q=>q.content?.appointment?.date===date)
     .sort((a,b)=>String(a.content.appointment.time||"").localeCompare(String(b.content.appointment.time||"")));
   if(!quotes.length){
     const empty=document.createElement("span");empty.className="muted";
@@ -16514,7 +16537,7 @@ function jlDayAgendaRender(){
     const edit=document.createElement("button");edit.type="button";edit.className="ghost";
     edit.textContent="Modifier / annuler";edit.addEventListener("click",()=>jlAppointmentOpen(q));
     const quote=document.createElement("button");quote.type="button";quote.className="ghost";
-    quote.textContent="Soumission";quote.addEventListener("click",()=>jlDashboardOpenQuote(q.id));
+    quote.textContent=jlQuoteLinkedWorkOrder(q)?"Bon de travail":"Soumission";quote.addEventListener("click",()=>jlAppointmentTarget(q));
     if(jlQuoteCompleted(q))actions.append(quote);else actions.append(edit,quote);row.append(time,open,actions);appointments.append(row);
   }
   const events=document.getElementById("jlDayAgendaEvents");events.replaceChildren();
@@ -16648,7 +16671,7 @@ function jlCalendarRender(){
     const date=new Date(start);date.setDate(date.getDate()+n);
     const key=jlCalendarISO(date);
     const day=document.createElement("div");day.className="jl-calendar-day";
-    jlScheduleDropBind(day,key,()=>jlCalendarQuotes);
+    jlScheduleDropBind(day,key,()=>[...jlCalendarQuotes,...jlStandaloneBookings()]);
     day.dataset.today=String(key===today);
     const heading=document.createElement("button");
     heading.type="button";heading.className="jl-calendar-day-open";
@@ -16659,7 +16682,7 @@ function jlCalendarRender(){
     day.addEventListener("click",event=>{
       if(!event.target.closest("button"))jlCalendarOpenDay(key);
     });
-    const appointments=(jlScheduleVisibility.work?jlCalendarQuotes:[]).filter(q=>q.content?.appointment?.date===key)
+    const appointments=(jlScheduleVisibility.work?[...jlCalendarQuotes,...jlStandaloneBookings()]:[]).filter(q=>q.content?.appointment?.date===key)
       .sort((x,y)=>String(x.content.appointment.time).localeCompare(String(y.content.appointment.time)));
     jlScheduleShowPlanned(heading,appointments);
     const dayNotes=jlCalendarNotesFor(key),dayEvents=jlCalendarEventsFor(key);
