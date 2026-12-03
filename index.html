@@ -2237,8 +2237,8 @@ window.jlShowSuccess=function(message){
 };
 })();
 </script>
-<link rel="stylesheet" href="audit/release-notes.css?v=1.13.1">
-<script src="audit/release-notes.js?v=1.13.1" defer></script>
+<link rel="stylesheet" href="audit/release-notes.css?v=1.13.2">
+<script src="audit/release-notes.js?v=1.13.2" defer></script>
 <link rel="stylesheet" href="audit/personal-appearance.css?v=1">
 <script src="audit/personal-appearance.js?v=1" defer></script>
 <style id="jlMobileLayout">
@@ -20645,6 +20645,7 @@ if (window.garageSupabase) {
           cell.style.cursor="pointer";
           cell.addEventListener("click",()=>beginInlineEdit(index,i));
           cell.addEventListener("keydown",event=>{
+            if(event.target!==cell||activeEditIndex!==-1||event.isComposing)return;
             if(event.key==="Enter"||event.key===" "){event.preventDefault();beginInlineEdit(index,i);}
           });
         }

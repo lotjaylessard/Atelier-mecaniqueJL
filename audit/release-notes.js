@@ -2,6 +2,7 @@
 (function(){
 "use strict";
 const releases=[
+{version:"1.13.2",date:"2026-12-03",title:"Correction de la saisie des soumissions",items:["La barre d’espace fonctionne à nouveau lors de la modification des pièces et de la main-d’œuvre dans une soumission."]},
 {version:"1.13.1",date:"2026-12-03",title:"Soumissions : pièces et main-d’œuvre",items:["Tableaux distincts pour les pièces et la main-d’œuvre, avec sous-totaux et présentation uniformisée à l’impression.","Sélecteurs de pièces, services et forfaits regroupés dans une rangée compacte.","Retrait du choix Autre pour les nouvelles lignes, sans supprimer les articles historiques."]},
 {version:"1.13.0",date:"2026-12-03",title:"Statuts des bons de travail et historique",items:["Statuts opérationnels des bons de travail, raison d’attente et date de suivi dans les calendriers.","Sélecteurs de dates uniformisés et contraste amélioré.","Recherche par année, mois ou date dans l’historique et tri uniformisé des soumissions archivées."]},
 {version:"1.12.3",date:"2026-12-02",title:"Rentabilité historique",items:["Calcul des profits historiques à partir des coûtants disponibles, avec indication des estimations lorsque des coûtants sont manquants.","Présentation plus compacte des indicateurs de rentabilité dans les fiches clients et véhicules."]},
