@@ -2,6 +2,7 @@
 (function(){
 "use strict";
 const releases=[
+{version:"1.13.0",date:"2026-12-03",title:"Statuts des bons de travail et historique",items:["Statuts opérationnels des bons de travail, raison d’attente et date de suivi dans les calendriers.","Sélecteurs de dates uniformisés et contraste amélioré.","Recherche par année, mois ou date dans l’historique et tri uniformisé des soumissions archivées."]},
 {version:"1.12.3",date:"2026-12-02",title:"Rentabilité historique",items:["Calcul des profits historiques à partir des coûtants disponibles, avec indication des estimations lorsque des coûtants sont manquants.","Présentation plus compacte des indicateurs de rentabilité dans les fiches clients et véhicules."]},
 {version:"1.12.2",date:"2026-12-02",title:"Rentabilité et pièces jointes",items:["Affichage des profits calculables des clients et véhicules, avec indication des données historiques incomplètes.","Téléversement des fichiers avec accents et caractères spéciaux, sans modifier leur nom affiché."]},
 {version:"1.12.1",date:"2026-12-02",title:"Correction de fermeture des bons de travail",items:["Correction de la génération des factures lorsque le libellé du véhicule a changé.","Conservation des validations de sécurité et des données existantes."]},
