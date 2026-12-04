@@ -2,6 +2,7 @@
 (function(){
 "use strict";
 const releases=[
+{version:"1.13.4",date:"2026-12-03",title:"Ordre du Dashboard synchronisé",items:["Ordre des blocs enregistré dans les paramètres du garage et partagé entre les appareils. Les choix de visibilité restent locaux."]},
 {version:"1.13.3",date:"2026-12-03",title:"Impression des soumissions et factures",items:["Nom personnalisé du garage dans les en-têtes et pieds de page des documents imprimés.","Pagination améliorée sur plusieurs feuilles, avec marges réservées et répétition des en-têtes de tableaux."]},
 {version:"1.13.2",date:"2026-12-03",title:"Correction de la saisie des soumissions",items:["La barre d’espace fonctionne à nouveau lors de la modification des pièces et de la main-d’œuvre dans une soumission."]},
 {version:"1.13.1",date:"2026-12-03",title:"Soumissions : pièces et main-d’œuvre",items:["Tableaux distincts pour les pièces et la main-d’œuvre, avec sous-totaux et présentation uniformisée à l’impression.","Sélecteurs de pièces, services et forfaits regroupés dans une rangée compacte.","Retrait du choix Autre pour les nouvelles lignes, sans supprimer les articles historiques."]},
