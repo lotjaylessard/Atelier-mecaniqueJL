@@ -24,6 +24,7 @@
   if(stop)stop.disabled=true;
   if(!box||!status||!number||!vehicle||!desc||!time)return;
   if(hint)hint.textContent="Temps confirmé par Supabase toutes les 10 s; affichage fluide indicatif.";
+  const isV2=r=>Number(r?.engine_version)===2;
   const pad=n=>String(n).padStart(2,"0");
   const formatted=ms=>{
     const total=Math.floor(Math.max(0,Number(ms)||0)/1000);
@@ -31,6 +32,8 @@
   };
   let current=null,receivedAt=0,busy=false,uid=null,garage=null,refreshAgain=false;
   let lastRenderedId=null,lastRenderedMs=0,actionPending=false;
+  let verifiedAt=0, readHealthy=false;
+  window.jlTimerV2HasActiveWork=()=>!!(isV2(current)&&current.status==="running"&&readHealthy&&navigator.onLine&&Date.now()-verifiedAt<30000);
   let pendingAction=null,pendingFrozenMs=0;
   const reconnectKey="s06-sidebar-reconnect-v1";
   const warnAfterMs=12000;
@@ -79,15 +82,15 @@
     if(details)details.hidden=false;
     delete box.dataset.pendingRestore;
     const heartbeatAt=Date.parse(current.last_heartbeat_at||"");
-    const gapMs=Number.isFinite(heartbeatAt)?Date.now()-heartbeatAt:Infinity;
-    const stale=current.status==="running"&&gapMs>recoverAfterMs;
-    const delayed=current.status==="running"&&gapMs>warnAfterMs&&!stale;
+    const gapMs=Number.isFinite(heartbeatAt)?(isV2(current)?(window.jlTimerServerNow?.()??Date.now()):Date.now())-heartbeatAt:Infinity;
+    const stale=!isV2(current)&&current.status==="running"&&gapMs>recoverAfterMs;
+    const delayed=!isV2(current)&&current.status==="running"&&gapMs>warnAfterMs&&!stale;
     if(hint)hint.textContent=actionPending?
       "Commande envoyée. Confirmation de Supabase en cours…":
       delayed||stale?"Dernier temps confirmé par Supabase. Vérification de connexion en cours…":
-      "Temps confirmé par Supabase environ toutes les 5 s; affichage fluide indicatif.";
+      isV2(current)?"Chronométrage serveur; affichage indicatif.":"Temps confirmé par Supabase environ toutes les 5 s; affichage fluide indicatif.";
     box.dataset.status=stale?"paused":current.status;
-    status.textContent=actionPending?
+    status.textContent=!navigator.onLine?"⚠ Hors ligne":!readHealthy?"⚠ À vérifier":actionPending?
       (pendingAction==="pause"?"◌ Pause demandée…":
        pendingAction==="start"?"◌ Reprise demandée…":
        pendingAction==="recover"?"◌ Récupération…":"◌ Ouverture du BT…"):
@@ -97,13 +100,13 @@
     if(toggle){
       toggle.textContent=actionPending?"…":stale?"⚠":current.status==="running"?"Ⅱ":"▶";
       toggle.title=actionPending?"Enregistrement…":stale?"Récupérer":current.status==="running"?"Pause":"Reprendre";toggle.setAttribute("aria-label",toggle.title);
-      toggle.disabled=actionPending||!navigator.onLine;
+      toggle.disabled=actionPending||!navigator.onLine||!readHealthy;
     }
-    reset.hidden=false;reset.disabled=actionPending||stale||!navigator.onLine;
+    reset.hidden=false;reset.disabled=actionPending||stale||!navigator.onLine||!readHealthy;
     if(stop){
       stop.textContent="■";stop.title="Terminer";stop.setAttribute("aria-label","Terminer");
       // Impossible de terminer une session interrompue avant récupération.
-      stop.disabled=actionPending||stale||!navigator.onLine;
+      stop.disabled=actionPending||stale||!navigator.onLine||!readHealthy;
     }
     number.textContent=meta.number;
     vehicle.textContent=meta.vehicle;
@@ -113,8 +116,7 @@
     // Reprendre depuis l'heure du DERNIER heartbeat, pas depuis l'heure
     // de la dernière lecture réseau. Évite le recul après un F5 à 14:05.
     // Au-delà de 12 s sans accusé, on fige et on prévient.
-    const extra=current.status==="running"&&!stale&&!delayed&&navigator.onLine?
-      Math.min(warnAfterMs,Math.max(0,gapMs)):0;
+    const extra=current.status==="running"?(isV2(current)?(Number.isFinite(gapMs)?Math.max(0,gapMs):0):(!stale&&!delayed&&navigator.onLine?Math.min(warnAfterMs,Math.max(0,gapMs)):0)):0;
     // Quand le BT actif est ouvert, recopier son affichage indicatif.
     // La session doit correspondre : aucune copie depuis un autre BT.
     const pilot=document.getElementById("s06WoPilot");
@@ -131,13 +133,13 @@
     // Le rafraîchissement réseau (toutes les 8 s) ne doit pas faire reculer
     // l'affichage indicatif pendant une session en marche. Seule la réponse
     // officielle de pause fixe la durée exacte, même si elle diffère.
-    const candidateMs=pilotSeconds!==null?pilotSeconds*1000:
+    const candidateMs=!isV2(current)&&pilotSeconds!==null?pilotSeconds*1000:
       Number(current.confirmed_ms)+extra;
     if(lastRenderedId!==String(current.id)){
       lastRenderedId=String(current.id);
       lastRenderedMs=0;
     }
-    const running=current.status==="running"&&!stale&&!delayed&&navigator.onLine;
+    const running=current.status==="running"&&(isV2(current)||(!stale&&!delayed&&navigator.onLine));
     const shownMs=actionPending&&pendingAction==="pause"?
       pendingFrozenMs:
       current.status==="running"?Math.max(lastRenderedMs,running?candidateMs:Number(current.confirmed_ms)):Number(current.confirmed_ms);
@@ -147,6 +149,7 @@
   async function refresh(){
     if(busy){refreshAgain=true;return;}
     if(!navigator.onLine){
+      readHealthy=false;
       if(current){
         receivedAt=Date.now();
         paint();status.textContent="⚠ Hors ligne";
@@ -174,7 +177,7 @@
       }
       uid=auth.user.id;garage=ACTIVE_GARAGE_ID;
       const {data,error}=await client.from("garage_timer_sessions")
-        .select("id,user_id,garage_id,work_order_id,status,confirmed_ms,last_heartbeat_at,revision,updated_at")
+        .select("id,user_id,garage_id,work_order_id,status,confirmed_ms,last_heartbeat_at,revision,updated_at,engine_version")
         .eq("user_id",uid).order("updated_at",{ascending:false}).limit(100);
       if(error||!Array.isArray(data)||data.some(r=>r.user_id!==uid))
         throw Error("Lecture Supabase invalide");
@@ -186,6 +189,7 @@
       // Priorité : session active > dernière session interrompue ou en pause.
       // Les résultats sont déjà classés updated_at décroissant côté Supabase.
       current=rows.find(r=>r.status==="running")||rows[0]||null;
+      verifiedAt=Date.now();readHealthy=true;
       receivedAt=Date.now();
       if(current){
         rememberVerified();
@@ -196,6 +200,7 @@
       }
       paint();
     }catch(_err){
+      readHealthy=false;
       // Ne pas continuer à afficher comme « en cours » un état cloud invérifiable.
       if(current){
         receivedAt=Date.now();paint();
@@ -277,7 +282,7 @@
   }
   toggle?.addEventListener("click",()=>{
     const stamp=Date.parse(current?.last_heartbeat_at||"");
-    const stale=current?.status==="running"&&Number.isFinite(stamp)&&
+    const stale=!isV2(current)&&current?.status==="running"&&Number.isFinite(stamp)&&
       Date.now()-stamp>recoverAfterMs;
     triggerPilotAction(stale?"recover":current?.status==="running"?"pause":"start");
   });
@@ -297,11 +302,11 @@
     const now=Date.now();
     if(now-lastWakeProbe<500)return;
     lastWakeProbe=now;
-    if(current&&current.status==="running"){
+    if(current&&!isV2(current)&&current.status==="running"){
       const stamp=Date.parse(current.last_heartbeat_at||"");
       if(Number.isFinite(stamp)&&now-stamp>=recoverAfterMs){
         status.textContent="⚠ À récupérer";
-        if(toggle){toggle.textContent="⚠";toggle.title="Récupérer";toggle.setAttribute("aria-label","Récupérer");toggle.disabled=actionPending||!navigator.onLine;}
+        if(toggle){toggle.textContent="⚠";toggle.title="Récupérer";toggle.setAttribute("aria-label","Récupérer");toggle.disabled=actionPending||!navigator.onLine||!readHealthy;}
         if(stop)stop.disabled=true;
         if(hint)hint.textContent="Interruption détectée après la veille. Vérification Supabase…";
       }else if(Number.isFinite(stamp)&&now-stamp>warnAfterMs){
