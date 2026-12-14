@@ -2,6 +2,7 @@
 (function(){
 "use strict";
 const releases=[
+{"version":"1.14.0","date":"2026-12-13","title":"Stabilisation du minuteur et des sessions","items":["Minuteur V2 basé sur l’heure du serveur : conservation du temps après actualisation, fermeture du navigateur, mise en veille ou interruption Internet.","Synchronisation et contrôle du minuteur entre les appareils connectés au même compte.","Déconnexions locales sécurisées et protection contre la déconnexion automatique pendant une minuterie active.","Logo, fond d’écran et visibilité synchronisés par compte et garage.","Délai d’inactivité personnalisable de 5 minutes à 2 heures, synchronisé entre appareils (15 minutes par défaut)."]},
 {version:"1.13.4",date:"2026-12-03",title:"Ordre du Dashboard synchronisé",items:["Ordre des blocs enregistré dans les paramètres du garage et partagé entre les appareils. Les choix de visibilité restent locaux."]},
 {version:"1.13.3",date:"2026-12-03",title:"Impression des soumissions et factures",items:["Nom personnalisé du garage dans les en-têtes et pieds de page des documents imprimés.","Pagination améliorée sur plusieurs feuilles, avec marges réservées et répétition des en-têtes de tableaux."]},
 {version:"1.13.2",date:"2026-12-03",title:"Correction de la saisie des soumissions",items:["La barre d’espace fonctionne à nouveau lors de la modification des pièces et de la main-d’œuvre dans une soumission."]},
